@@ -25,6 +25,21 @@ gitea web --help
 
 If the package is unavailable for your architecture or enabled repositories, read [package troubleshooting](../../../reference/troubleshooting/repository-errors.md). Do not install an arbitrary binary from an unknown source. A Linux binary is not necessarily compatible with Android's native libraries. The alternative is a supported Linux host or [Debian in PRoot](../../proot/debian.md), following the [official binary installation guide](https://docs.gitea.com/installation/install-from-binary/) for its architecture; run the remaining steps in that environment with the matching verified binary and required dependencies installed. PRoot does not provide systemd service management by default. Check that the chosen build supports SQLite.
 
+For Debian in PRoot, first install the verified binary and dependencies as the guest administrator. Create a dedicated non-root guest account (skip creation if it already exists):
+
+```bash
+# Inside Debian as the guest root user
+apt install adduser
+adduser --disabled-password --gecos '' gitservice
+exit
+
+# Back in Termux; substitute your installed guest name if different
+proot-distro login --user gitservice debian
+id -u
+```
+
+The UID must be nonzero. Run all remaining Gitea commands as that guest account with a writable private home and the verified binary on its PATH. On a separate Linux host, likewise use a dedicated non-root account. Do not bypass the application's root-execution protection. This guest workflow still needs on-device verification.
+
 ## 2. Create private working directories and initial settings
 
 Run this only for a new instance. The initial configuration binds to loopback, not every network interface. I use port 3000 so Gitea (3000) and Forgejo (3001) can run independently.
