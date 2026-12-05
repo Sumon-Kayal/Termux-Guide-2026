@@ -1,5 +1,9 @@
 # Essential Packages
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I collected useful packages here; choose the tools you actually need.
+
 ## Essential Tools
 ```bash
 pkg install -y \

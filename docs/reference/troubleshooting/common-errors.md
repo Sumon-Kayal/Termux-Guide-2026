@@ -1,5 +1,9 @@
 # Common Errors
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I recommend diagnosing the specific shell error before resetting an environment.
+
 ### "Command not found" Errors
 ```bash
 # Reload environment

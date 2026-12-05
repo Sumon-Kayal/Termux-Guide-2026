@@ -1,5 +1,9 @@
 # Storage & File Management
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I cover Android shared storage and Termux working directories separately because their permissions differ.
+
 ## Accessing Android Storage
 
 After running `termux-setup-storage`, you'll have these shortcuts:

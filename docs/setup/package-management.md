@@ -1,5 +1,9 @@
 # Package Management
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I explain pkg and apt here before you start installing extra tools.
+
 ## pkg vs apt
 
 Both `pkg` and `apt` work in Termux, but `pkg` is recommended:

@@ -1,5 +1,15 @@
 # Changelog
 
+[Project README](README.md) · [Handbook documentation](docs/README.md)
+
+## 2026-12-05 (documentation organization)
+
+- I reorganized the main README and section indexes around beginner-friendly navigation and first-person author voice.
+- I added topic introductions and navigation while preserving the existing command examples and review fixes.
+- I added a testing and review-status page, clarified incomplete guides and corrected the APKMirror default-filename heading.
+- I checked the 76-file Handbook archive inventory against the PR tree and removed five redundant pre-migration paths. Their canonical replacements remain.
+- Technical version refresh, outstanding review findings and device testing remain separate work.
+
 ## 2026-09-29 (Termux Handbook)
 
 - Renamed the project to **Termux Handbook: Setup, Tools, Development & Advanced Workflows**.

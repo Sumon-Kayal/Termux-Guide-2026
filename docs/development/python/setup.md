@@ -1,5 +1,9 @@
 # Python Setup
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I recommend starting with basic Python tools before adding project-specific dependencies.
+
 Install Python and pip:
 
 ```bash

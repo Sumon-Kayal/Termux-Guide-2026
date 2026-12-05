@@ -1,11 +1,22 @@
 # Reference
 
-Troubleshooting, FAQ and curated resources.
+[Handbook documentation](../README.md) · [Project README](../../README.md)
 
-- [Frequently Asked Questions (FAQ)](faq.md)
-- [Resources](resources.md)
-- [Cleanup, Maintenance & Removal](troubleshooting/cleanup-and-removal.md)
-- [Common Errors](troubleshooting/common-errors.md)
-- [Networking Errors](troubleshooting/networking-errors.md)
-- [Repository Errors](troubleshooting/repository-errors.md)
-- [Storage Errors](troubleshooting/storage-errors.md)
+I recommend checking the specific error guide before resetting Termux or deleting files.
+
+## Troubleshooting
+
+| Guide | Purpose |
+|---|---|
+| [Common errors](troubleshooting/common-errors.md) | Shell and environment problems |
+| [Repository errors](troubleshooting/repository-errors.md) | Packages and mirrors |
+| [Storage errors](troubleshooting/storage-errors.md) | Android file access |
+| [Networking errors](troubleshooting/networking-errors.md) | Network diagnostics |
+| [Cleanup and removal](troubleshooting/cleanup-and-removal.md) | Maintenance and destructive reset warnings |
+
+## Further reading
+
+| Guide | Purpose |
+|---|---|
+| [FAQ](faq.md) | Common questions |
+| [Resources](resources.md) | Upstream and community links |

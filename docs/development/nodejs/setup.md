@@ -1,5 +1,9 @@
 # Node.js Setup
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I cover Node.js setup and npm commands here.
+
 **Node.js Server:**
 ```bash
 # Install Node.js

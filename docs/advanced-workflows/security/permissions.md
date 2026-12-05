@@ -1,5 +1,9 @@
 # Permissions & Network Security
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I group network checks, file permissions and routine maintenance in this guide.
+
 ## Network Security
 
 **Check open ports:**

@@ -1,5 +1,9 @@
 # Python Packages (pip)
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I use this page as a quick reference for Python packages and pip commands.
+
 ## pip (Python Package Manager)
 
 Search for packages on the [PyPI website](https://pypi.org/).

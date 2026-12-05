@@ -1,5 +1,9 @@
 # Desktop GUI (Termux:X11 & VNC)
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I cover Termux:X11 and VNC separately so you can choose the setup that fits your device.
+
 ## 🆕 Modern Approach (2026): Termux:X11 (Recommended)
 
 **Termux:X11** provides better performance than VNC for GUI applications.

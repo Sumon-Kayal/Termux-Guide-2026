@@ -1,5 +1,9 @@
 # Background Processes
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I collected these examples for long-running tasks. Android can still terminate processes, and swap setup requires root.
+
 ## Create Swap File (for low RAM devices)
 
 **⚠️ CRITICAL: Requires ROOT access - Will NOT work on non-rooted devices!**

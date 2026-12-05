@@ -1,5 +1,9 @@
 # APKMirror Troubleshooting
 
+[Handbook documentation](../../../README.md) · [Section index](../../index.md)
+
+I collected common download failures here so you can diagnose the problem without repeating setup.
+
 ## HTTP 403 Forbidden
 
 Try the exact User-Agent and Referer in the [wget2 download command](wget2.md#download-with-wget2), and make sure the complete APKMirror URL is enclosed in single quotes.
@@ -12,7 +16,7 @@ Your URL probably contains an unquoted `&`. Put the entire URL inside `'...'`.
 
 Get a fresh download URL from APKMirror. Temporary signed URLs can expire. Do not repeatedly reuse an old signed storage URL.
 
-## The output filename is always `download.apk`
+## The default output filename is `download.apk`
 
 Change the value passed to `-O`:
 

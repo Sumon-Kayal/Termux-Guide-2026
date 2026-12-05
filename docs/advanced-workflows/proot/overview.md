@@ -1,5 +1,9 @@
 # Proot-Distro Overview
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I recommend choosing a distribution before installing its optional packages.
+
 `proot-distro` runs full Linux distributions inside Termux without root.
 
 ```bash

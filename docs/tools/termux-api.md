@@ -1,5 +1,9 @@
 # Termux:API Usage
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I separate F-Droid and GitHub setup from Google Play because their add-on and API requirements differ.
+
 ## F-Droid and GitHub builds: Dual Installation Required
 
 **For F-Droid and GitHub builds, you need BOTH components:**

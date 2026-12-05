@@ -1,5 +1,9 @@
 # Repository Errors
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I collected common mirror and package-manager recovery steps here.
+
 ## Packages Won't Install
 ```bash
 # Reset repository mirrors

@@ -1,5 +1,9 @@
 # AVcleaner Tool
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I treat AVcleaner as optional. Review the deletion warnings before considering it.
+
 **⚠️ ADVANCED/NICHE TOOL - Most users don't need this!**
 
 ## What is AVcleaner?

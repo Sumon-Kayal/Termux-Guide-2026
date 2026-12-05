@@ -1,5 +1,9 @@
 # SSH Server
 
+[Handbook documentation](../../../README.md) · [Section index](../../index.md)
+
+I cover basic SSH server commands here. Review SSH security before allowing remote connections.
+
 ## SSH Server Setup
 
 **Run SSH server in Termux:**

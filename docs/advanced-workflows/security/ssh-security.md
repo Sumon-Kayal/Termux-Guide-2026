@@ -1,5 +1,9 @@
 # SSH Keys & Secure Installation
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I recommend reviewing key setup and secure SSH configuration before enabling remote access.
+
 ## SSH Key Setup
 
 **Generate SSH Key:**

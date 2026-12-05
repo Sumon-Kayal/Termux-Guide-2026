@@ -1,5 +1,9 @@
 # APKMirror with wget2
 
+[Handbook documentation](../../../README.md) · [Section index](../../index.md)
+
+I explain the workflow from installing wget2 to running the optional helper.
+
 ## Install wget2
 
 ```bash

@@ -1,5 +1,9 @@
 # Storage Errors
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I recommend checking Android storage permissions before moving files.
+
 ## Storage Permission Issues
 ```bash
 # Re-run storage setup

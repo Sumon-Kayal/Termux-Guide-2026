@@ -1,5 +1,9 @@
 # Resources
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I collected upstream documentation, related projects and learning resources here.
+
 ## Official Documentation & Repositories
 
 | Resource | Link | Purpose |

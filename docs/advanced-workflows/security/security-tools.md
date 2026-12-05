@@ -1,5 +1,9 @@
 # Security Tools (Use Responsibly)
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I include this reference for lawful, explicitly authorized security learning only.
+
 <details>
 <summary><strong>⚠️ CLICK TO EXPAND - AUTHORIZED SECURITY TESTING ONLY ⚠️</strong></summary>
 

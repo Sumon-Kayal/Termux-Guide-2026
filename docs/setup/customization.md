@@ -1,5 +1,9 @@
 # Customizing Termux (termux.properties)
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I recommend backing up configuration before changing display, key or shell preferences.
+
 **What is this file?**
 
 `~/.termux/termux.properties` is Termux's personal config file. It controls how the terminal looks and behaves — things like cursor style, what the extra keys row shows, whether the volume button acts as a shortcut key, and more.

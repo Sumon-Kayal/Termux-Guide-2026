@@ -1,13 +1,24 @@
 # Development
 
-Languages, Git, compilation, web servers, databases and Android debugging.
+[Handbook documentation](../README.md) · [Project README](../../README.md)
 
-- [ADB & Android 12+ Phantom Process Fix](android/adb.md)
-- [Code Compilation](compilation.md)
-- [Databases](databases/README.md)
-- [Git Workflow](git/workflow.md)
-- [Node.js Setup](nodejs/setup.md)
-- [Python Packages (pip)](python/packages.md)
-- [Python Setup](python/setup.md)
-- [Python Virtual Environments](python/virtual-environments.md)
-- [Web Servers](web-server/README.md)
+I separated programming, source control and local services from basic setup.
+
+## Programming
+
+| Guide | Purpose |
+|---|---|
+| [Python setup](python/setup.md) | Python and pip |
+| [Python virtual environments](python/virtual-environments.md) | Isolate dependencies |
+| [Python packages](python/packages.md) | Manage libraries |
+| [Node.js setup](nodejs/setup.md) | Node.js and npm |
+| [Compilation](compilation.md) | Build native programs |
+
+## Projects and services
+
+| Guide | Purpose |
+|---|---|
+| [Git workflow](git/workflow.md) | Version control |
+| [Web servers](web-server/README.md) | Local server examples |
+| [Databases](databases/README.md) | Database tools |
+| [ADB and phantom processes](android/adb.md) | Android process troubleshooting |

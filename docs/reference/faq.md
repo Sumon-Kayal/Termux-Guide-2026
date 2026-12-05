@@ -1,5 +1,9 @@
 # Frequently Asked Questions (FAQ)
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I grouped common questions by topic so you can find an answer quickly.
+
 ## General Questions
 
 **Q: Do I need root access to use Termux?**  

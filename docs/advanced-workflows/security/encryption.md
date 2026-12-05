@@ -1,5 +1,9 @@
 # Encryption & Password Management
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I cover file encryption and password management here. Review the pending security checks before relying on these examples to protect important data.
+
 ## File Encryption
 
 **Encrypt files with GPG:**

@@ -1,5 +1,9 @@
 # ADB & Android 12+ Phantom Process Fix
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I explain why Android may stop child processes and which troubleshooting method applies to each Android version.
+
 ## 🆕 Android 12+ Phantom Process Killing Fix
 
 **What is this?**

@@ -1,5 +1,9 @@
 # Databases
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I cover database packages separately so you can install only what you need.
+
 **SQLite:**
 ```bash
 # Install SQLite

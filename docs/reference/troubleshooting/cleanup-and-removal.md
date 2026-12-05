@@ -1,5 +1,9 @@
 # Cleanup, Maintenance & Removal
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I separate routine maintenance from destructive removal. Do not delete configuration or SSH credentials when you only need to clear a cache.
+
 ### Regular Maintenance
 ```bash
 # Update all packages

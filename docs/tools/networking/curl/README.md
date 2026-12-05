@@ -1,5 +1,9 @@
 # curl & wget Downloads
 
+[Handbook documentation](../../../README.md) · [Section index](../../index.md)
+
+I collected general curl and wget examples here for everyday downloads.
+
 ## Download Tools
 
 ```bash

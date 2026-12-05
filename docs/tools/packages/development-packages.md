@@ -1,5 +1,9 @@
 # Development & Optional Packages
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I list optional development and self-hosting packages separately from basic setup. Check availability for enabled repositories.
+
 These packages provide advanced functionality but aren't required for basic use:
 
 ```bash

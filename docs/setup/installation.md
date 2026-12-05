@@ -1,5 +1,9 @@
 # Installation
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I recommend choosing a supported installation source before installing add-ons. The version notes below describe the September 2026 snapshot.
+
 ## 📌 Version & Compatibility Notice (updated September 2026)
 
 ### Current Termux Versions

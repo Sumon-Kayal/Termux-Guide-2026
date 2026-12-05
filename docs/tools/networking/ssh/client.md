@@ -1,5 +1,9 @@
 # SSH Client
 
+[Handbook documentation](../../../README.md) · [Section index](../../index.md)
+
+I use this page as a quick reference for connecting to an SSH server.
+
 ```bash
 # Connect to remote server
 ssh user@hostname

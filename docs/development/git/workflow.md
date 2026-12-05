@@ -1,5 +1,9 @@
 # Git Workflow
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I organized common Git commands into setup and everyday repository operations.
+
 ## Git Workflow
 
 **Initial Setup:**

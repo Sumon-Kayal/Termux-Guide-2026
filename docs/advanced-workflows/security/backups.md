@@ -1,5 +1,9 @@
 # Backup & Restore
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I recommend backing up important data before maintenance. These examples still need verification, especially before a restore.
+
 ## Create Backup Directory
 
 ```bash

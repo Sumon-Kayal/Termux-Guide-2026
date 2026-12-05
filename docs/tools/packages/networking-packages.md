@@ -1,5 +1,9 @@
 # Networking Packages & Tools
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I collected networking utilities for diagnostics and downloads. Scan only systems you own or are authorized to test.
+
 ## Nmap - Network Scanner
 
 **Basic port scanning:**

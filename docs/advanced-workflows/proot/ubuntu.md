@@ -1,5 +1,9 @@
 # Proot-Distro Ubuntu
 
+[Handbook documentation](../../README.md) · [Section index](../index.md)
+
+I split Ubuntu setup into installation, login and optional extras. Pay attention to which commands belong in Termux and which belong in Ubuntu.
+
 Run a full Ubuntu environment inside Termux (no root required).
 
 ## Install Ubuntu

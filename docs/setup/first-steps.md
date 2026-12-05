@@ -1,5 +1,9 @@
 # First Steps
 
+[Handbook documentation](../README.md) · [Section index](index.md)
+
+I recommend following this page after installation. Read the safety section before copying commands.
+
 ## ⚠️ Critical Safety Warnings
 
 **READ BEFORE PROCEEDING:**
