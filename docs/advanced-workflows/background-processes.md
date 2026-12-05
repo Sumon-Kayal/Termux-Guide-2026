@@ -221,11 +221,17 @@ chmod +x ~/.termux/boot/backup
 
 The backup requests the shared wake lock before waiting and running `tar`. Only the designated service lifecycle owner should call `termux-wake-unlock`, after all services and backups have finished. The backup never releases that shared lock. Its exit trap removes only the temporary archive; the previous backup is replaced only after `tar` succeeds, using a rename within the same directory.
 
-**Test boot scripts:**
+**Test boot scripts from a local Termux terminal, not your only SSH connection:**
+
+If sshd is already running, stop the existing listener first. For a supervised service use `sv down sshd` (do not run a second daemon alongside it); for a manual daemon identify its listener PID with `ps -A -o PID,ARGS | grep sshd` and terminate only that listener with `kill PID`. Do not proceed if you cannot identify the listener. Then:
+
 ```bash
-# Run manually to test
 ~/.termux/boot/start-sshd
+sshd -T | grep -E '^(port|listenaddress|authenticationmethods|passwordauthentication|kbdinteractiveauthentication|permitrootlogin) '
+ssh -p 8022 -o PreferredAuthentications=publickey "$(whoami)@127.0.0.1"
 ```
+
+Confirm the configured addresses are only loopback, authentication is public-key only, and a new key-authenticated connection works. Test the actual listener from another device on the LAN (it should not connect). If the new daemon fails, restore the saved configuration locally before restarting. For runit supervision, use the same hardened config with runit instead of launching a separate boot daemon.
 
 ---
 

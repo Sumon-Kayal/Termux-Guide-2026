@@ -8,6 +8,7 @@ Run a full Ubuntu environment inside Termux (no root required).
 
 ## Install Ubuntu
 ```bash
+pkg install proot-distro
 proot-distro install ubuntu
 ```
 
@@ -73,8 +74,6 @@ apt-get install qemu-system-aarch64 -y
 
 ## Exit Ubuntu
 ```bash
-cat /dev/null > ~/.bash_history && history -c
-unset HISTFILE
 exit
 ```
 

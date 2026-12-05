@@ -30,7 +30,8 @@ For OCI-capable versions, choose a trusted image and explicit release tag where 
 
 
 ```bash
-proot-distro login debian
+# Example: log in to the guest you installed; replace ubuntu if needed.
+proot-distro login ubuntu
 ```
 
 Inside the guest:

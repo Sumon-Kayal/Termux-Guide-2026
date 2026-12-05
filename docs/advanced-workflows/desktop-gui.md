@@ -23,6 +23,7 @@ pkg install pulseaudio
 **Using with Proot-Distro:**
 ```bash
 # Install a Linux distribution
+pkg install proot-distro
 proot-distro install ubuntu
 
 # Install desktop environment in proot
@@ -75,7 +76,7 @@ pkg install openbox  # Minimal
 
 ```bash
 # Set VNC password
-vncserver
+vncpasswd
 
 # This creates ~/.vnc directory and asks for password
 # Enter a password (6-8 characters)
@@ -85,9 +86,9 @@ vncserver
 
 ```bash
 # Start VNC server
-vncserver -localhost
+vncserver :1 -localhost
 
-# Note the display number, usually :1
+# This explicitly starts display :1 (port 5901).
 ```
 
 ### Connect from Android
@@ -104,7 +105,8 @@ vncserver -localhost
 ```bash
 cat > ~/start-vnc << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-vncserver -localhost -geometry 1920x1080 -depth 24
+vncserver -kill :1 2>/dev/null || true
+vncserver :1 -localhost -geometry 1920x1080 -depth 24
 EOF
 
 chmod +x ~/start-vnc
@@ -146,7 +148,7 @@ chmod +x ~/.vnc/xstartup
 
 # Restart VNC server
 vncserver -kill :1
-vncserver -localhost -geometry 1920x1080
+vncserver :1 -localhost -geometry 1920x1080
 ```
 
 ### Troubleshooting VNC
@@ -163,7 +165,7 @@ vncserver -kill :*
 
 # Change VNC resolution
 vncserver -kill :1
-vncserver -localhost -geometry 1280x720
+vncserver :1 -localhost -geometry 1280x720
 ```
 
 ---

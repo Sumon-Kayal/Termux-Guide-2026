@@ -25,12 +25,13 @@ I recommend a staged restore from an archive you created and trust, before chang
 ```bash
 archive="$HOME/.termux-backups/run-YYYYMMDD_HHMMSS-XXXXXXXX/termux-backup-YYYYMMDD_HHMMSS.tar.gz"
 tar -tzf "$archive"
-restore_dir=$(mktemp -d "$HOME/restore-check.XXXXXXXX")
+mkdir -p "$HOME/.termux-backups"
+restore_dir=$(mktemp -d "$HOME/.termux-backups/restore-check.XXXXXXXX")
 tar -xzf "$archive" -C "$restore_dir" --no-same-owner
 printf 'Staged at: %s\n' "$restore_dir"
 ```
 
-Only proceed after the archive listing and extraction succeed. Compare the staged files with your expected content. Do not extract an untrusted archive or use recursive-unlink against the live Termux installation. To restore only appearance settings, compare the staged `home/.termux/` files and selectively copy the intended files after backing up current settings. For a full migration, use a compatible app build, architecture and package environment; reinstall packages where necessary and restore project data and configuration selectively. Test in a disposable installation before replacing live files. See [Termux backup documentation](https://github.com/termux/termux-app/wiki/Backing-up-Termux).
+Only proceed after the archive listing and extraction succeed. After inspection, remove only the exact staging directory printed above using your file manager or `rm -rI -- "$restore_dir"` after verifying the path. Compare the staged files with your expected content. Do not extract an untrusted archive or use recursive-unlink against the live Termux installation. To restore only appearance settings, compare the staged `home/.termux/` files and selectively copy the intended files after backing up current settings. For a full migration, use a compatible app build, architecture and package environment; reinstall packages where necessary and restore project data and configuration selectively. Test in a disposable installation before replacing live files. See [Termux backup documentation](https://github.com/termux/termux-app/wiki/Backing-up-Termux).
 
 ## Automated backup (optional)
 
@@ -69,8 +70,10 @@ Review the list and remove only the selected old run directories. I do not autom
 Install GnuPG (`pkg install gnupg`). Encrypt the completed archive before exporting it to Android shared storage; never pipe unchecked decrypted data directly into a live installation. Choose a new filename and use a strong passphrase.
 
 ```bash
-gpg --symmetric --output "$archive.gpg" "$archive"
-cp -i "$archive.gpg" "$HOME/storage/downloads/"
+archive="$HOME/.termux-backups/run-YYYYMMDD_HHMMSS-XXXXXXXX/termux-backup-YYYYMMDD_HHMMSS.tar.gz"
+# Replace the example path with your completed archive before encrypting.
+gpg --symmetric --output "$archive.gpg" "$archive" &&
+  cp -i "$archive.gpg" "$HOME/storage/downloads/"
 ```
 
 For recovery, decrypt to a new file in a private directory, verify successful GPG exit and list the archive before staged extraction. Do not ignore integrity warnings. Shared storage is not a private credential store; keep plaintext archives and scripts out of it. The actual Downloads shortcut is `~/storage/downloads/`.
