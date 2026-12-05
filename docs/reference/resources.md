@@ -163,11 +163,13 @@ Install signature-dependent add-ons from the same source as the main Termux app;
 ## Contributing Back
 
 If you build a useful Termux tool or guide of your own:
+
 ```bash
 # Explore what's out there
 git clone https://github.com/username/repo-name
 gh repo view owner/repo --web
 ```
+
 - Tag your repo with `termux`, `termux-tool`, `termux-guide`, etc. so it surfaces in the topic collections above
 - Write clear documentation and consider sharing it on r/termux
 

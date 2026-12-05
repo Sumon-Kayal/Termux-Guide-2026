@@ -11,6 +11,7 @@ I recommend backing up configuration before changing display, key or shell prefe
 Most users never touch it, but even a few small changes make Termux much more comfortable to use daily.
 
 **Step 1 — Open or create the file:**
+
 ```bash
 # Create the config directory if it doesn't exist yet
 mkdir -p ~/.termux
@@ -22,6 +23,7 @@ nano ~/.termux/termux.properties
 **Step 2 — Apply changes:**
 
 After saving the file, changes don't apply instantly. Either:
+
 ```bash
 # Option A: Kill and restart Termux from the recents screen
 # Option B: Run this to reload without closing
@@ -97,23 +99,28 @@ extra-keys = [['ESC','|','/','BACKSLASH','~','[',']'],['CTRL','ALT','TAB','LEFT'
 Termux uses bash by default. zsh (with oh-my-zsh) gives you better autocomplete, history search, and a more informative prompt.
 
 **Step 1 — Install zsh:**
+
 ```bash
 pkg install zsh
 ```
 
 **Step 2 — Install oh-my-zsh (adds themes and plugins):**
+
 ```bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
+
 When it asks if you want to change your default shell, say **yes**.
 
 **Step 3 — Verify zsh is your default:**
+
 ```bash
 echo $SHELL
 # Should show: /data/data/com.termux/files/usr/bin/zsh
 ```
 
 **Step 4 — Switch manually any time:**
+
 ```bash
 # Switch back to bash
 bash
@@ -128,6 +135,7 @@ zsh
 - `cd -` to jump to the previous directory
 
 **Optional — Starship prompt (fast cross-shell prompt):**
+
 ```bash
 # Install via cargo (requires rust to be installed)
 cargo install starship

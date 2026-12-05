@@ -8,7 +8,7 @@ I recommend following this page after installation. Read the safety section befo
 
 **READ BEFORE PROCEEDING:**
 
-- **NEVER** run `rm -rf $PREFIX` or `rm -rf /data/data/com.termux/files/home /data/data/com.termux/files/usr` unless you want to completely destroy your Termux installation (see [Removal Commands](../reference/troubleshooting/cleanup-and-removal.md) for context)
+- **NEVER** run `rm -rf $PREFIX` or `rm -rf /data/data/com.termux/files/home /data/data/com.termux/files/usr` unless you want to destroy your Termux installation (see [Removal Commands](../reference/troubleshooting/cleanup-and-removal.md) for context)
 - **ALWAYS** have backups before running removal/cleanup commands
 - Test commands individually before combining them into scripts
 - The `exit` commands after every operation will close Termux - remove them if you want to continue working
@@ -35,6 +35,7 @@ pip install -U "yt-dlp[default]"
 ```
 
 **One-liner for power users:**
+
 ```bash
 termux-setup-storage && pkg update && pkg upgrade -y && pkg install -y python python-pip git neovim ffmpeg mpv proot-distro nodejs openjdk-17 wget curl gh nmap && pip install -U "yt-dlp[default]" && pkg autoclean
 ```
@@ -46,12 +47,15 @@ For optional Android API access, follow [Termux:API setup](../tools/termux-api.m
 ## 1. Initial Setup
 
 ### Enable Storage Access
+
 ```bash
 termux-setup-storage
 ```
+
 *This grants Termux permission to access your device's shared storage.*
 
 ### Update Repositories & Add Extras
+
 ```bash
 # Change to faster mirror (optional - most users already on good mirrors)
 termux-change-repo
@@ -81,6 +85,7 @@ pkg install tur-repo -y
 - **Cloudflare mirror:** Best for India, Asia, and most global locations
 - **Hetzner mirror:** Good European alternative
 - **tur-repo warning:** User-maintained packages may have compatibility issues. Disable after installing needed packages:
+
   ```bash
   # To disable tur-repo after use:
   pkg uninstall tur-repo

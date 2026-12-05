@@ -4,7 +4,7 @@
 
 I separate routine maintenance from destructive removal. Do not delete configuration or SSH credentials when you only need to clear a cache.
 
-### Regular Maintenance
+## Regular Maintenance
 
 Update packages separately from cleaning the cache. Review proposed package changes before confirming:
 
@@ -18,7 +18,7 @@ If you want to remove unused dependencies, review the removal list first:
 apt autoremove
 ```
 
-### Quick Cleanup Command
+## Quick Cleanup Command
 
 This clears cached packages without updating or removing installed packages or deleting history. It does not require a working mirror.
 
@@ -26,7 +26,7 @@ This clears cached packages without updating or removing installed packages or d
 apt clean
 ```
 
-### Clear Bash history (optional, destructive)
+## Clear Bash history (optional, destructive)
 
 Close every other Bash session first. In the last remaining Bash session, run the following only if you want to delete saved command history. Exit that session afterward so another shell cannot write older in-memory history back. This is not secure erasure.
 
@@ -66,6 +66,7 @@ pkg clean
 Do not delete `~/.ssh`, `~/.termux`, or application configuration directories during cache cleanup. They contain credentials, authorized keys, boot scripts and preferences. Back them up privately before any intentional reset.
 
 ### Nuclear Option - Complete Termux Removal
+
 ```bash
 # ☢️ THIS DESTROYS YOUR ENTIRE TERMUX INSTALLATION ☢️
 # Only use if you want to start completely fresh
