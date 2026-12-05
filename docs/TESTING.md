@@ -4,6 +4,22 @@
 
 I use this page to distinguish recorded checks from tests still needed. A documented command is not a guarantee that it works on every device or installation source.
 
+## CodeRabbit follow-up — 5 December 2026
+
+Review baseline: [6bfec2c](https://github.com/Sumon-Kayal/Termux-Guide-2026/commit/6bfec2c53ced7fb78d7d2141f3c56451aa3aff3f). Remediation snapshot: [58a7ae8](https://github.com/Sumon-Kayal/Termux-Guide-2026/commit/58a7ae859ac7ac583e436540fbe39012b04f3583).
+
+| Check | Recorded result |
+|---|---|
+| Actionable findings | 40 addressed (38 initially open inline findings plus two PRoot non-root findings in the review summary) |
+| Live review threads at remediation snapshot | 145 total; 0 unresolved |
+| Changed files | 34 documentation files; AVcleaner unchanged |
+| Markdown | Targeted heading, fence and list spacing fixes; no fresh markdownlint run recorded |
+| Upstream references | Termux signing keys and brightness API, Gitea/Forgejo binary installation, PRoot-Distro non-root login |
+| CI | No pull-request workflow runs returned for the remediation snapshot |
+| Actual Android, PRoot, VNC, SSH and backup execution | Not performed in this pass |
+
+I retained deliberate first-person wording and valid technical spellings (PRoot, Referer) rather than applying irrelevant LanguageTool suggestions. The earlier review also explicitly confirmed the Android Developer Options claim and custom runit service layout; those behaviors did not require correction. Thread resolution is not a substitute for fresh automated review or device testing.
+
 ## Archive and documentation audit — 5 December 2026
 
 Baseline: [56ab346](https://github.com/Sumon-Kayal/Termux-Guide-2026/commit/56ab3467bcdb7b4617de48f1ce65f0d1aa82de12), [PR #6](https://github.com/Sumon-Kayal/Termux-Guide-2026/pull/6).

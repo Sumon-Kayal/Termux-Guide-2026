@@ -2,6 +2,13 @@
 
 [Project README](README.md) · [Handbook documentation](docs/README.md)
 
+## 2026-12-05 (CodeRabbit follow-up)
+
+- I addressed 40 actionable findings from the review of `6bfec2c`, including 38 initially open threads and two non-root PRoot execution findings in the review summary.
+- I corrected prerequisites, ADB target selection, SSH listener handling, local server bindings, VNC display selection, safe archive export and optional history cleanup. Gitea and Forgejo now document non-root guest accounts and remote-host SSH forwarding.
+- I improved Markdown heading, fence and list formatting without changing the requested first-person author voice. AVcleaner remains unchanged.
+- See [TESTING.md](docs/TESTING.md) for verification limits and the recorded review status.
+
 ## 2026-12-05 (AVcleaner retention)
 
 - I restored the optional AVcleaner installation, interactive usage and clean shortcut after confirming that the tool works on my device. I retained the source-review, private-storage and deletion precautions and documented safe shortcut removal.
