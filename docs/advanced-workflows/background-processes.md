@@ -205,24 +205,30 @@ chmod +x ~/.termux/boot/start-syncthing
 
 **Run backup script on boot:**
 
+Choose an existing source directory under your private home, replacing `important-files` in the script below before enabling it. Stop writers before backing up. For optional encrypted export, first run `termux-setup-storage`, grant Android storage access, and confirm `~/storage/downloads` exists. The boot job itself does not require shared storage or an unattended encryption passphrase.
+
 ```bash
 cat > ~/.termux/boot/backup << 'EOF'
 #!/data/data/com.termux/files/usr/bin/sh
 termux-wake-lock
 sleep 60  # Wait for system to fully boot
-backup_dir="$HOME/storage/downloads"
+umask 077
+source_name=important-files  # Replace with your existing directory name under HOME.
+[ -d "$HOME/$source_name" ] && [ ! -L "$HOME/$source_name" ] || exit 1
+backup_dir="$HOME/.termux-backups"
+mkdir -p "$backup_dir" || exit 1
 archive="$backup_dir/auto-backup-$(date +%Y%m%d).tar.gz"
 tmp_archive=$(mktemp "$backup_dir/.auto-backup.XXXXXX.tar.gz") || exit 1
 trap 'rm -f -- "$tmp_archive"' EXIT
 trap 'exit 1' HUP INT TERM
-tar -czf "$tmp_archive" -C "$HOME" important-files/ &&
+tar -czf "$tmp_archive" -C "$HOME" -- "$source_name" &&
     mv -f -- "$tmp_archive" "$archive"
 EOF
 
 chmod +x ~/.termux/boot/backup
 ```
 
-The backup requests the shared wake lock before waiting and running `tar`. Only the designated service lifecycle owner should call `termux-wake-unlock`, after all services and backups have finished. The backup never releases that shared lock. Its exit trap removes only the temporary archive; the previous backup is replaced only after `tar` succeeds, using a rename within the same directory.
+The backup requests the shared wake lock before waiting and running `tar`. Only the designated service lifecycle owner should call `termux-wake-unlock`, after all services and backups have finished. The backup never releases that shared lock. Its exit trap removes only the temporary archive; the previous backup is replaced only after `tar` succeeds, using a rename within the same private directory. To export, follow [backup encryption](security/backups.md#backup-encryption): select the completed private archive, encrypt it interactively with GnuPG, and copy only the encrypted file to Downloads. Do not store a passphrase in the boot script.
 
 **Test boot scripts from a local Termux terminal, not your only SSH connection:**
 

@@ -80,6 +80,7 @@ Leave this terminal running. For a separate Linux host (not a guest on the phone
 | Database path | Absolute path to the instance's data directory, ending in gitea.db |
 | Repository root | Absolute path to the instance's repositories directory |
 | HTTP listen port | 3000 |
+| SSH server port | 0 (disabled) |
 | Base URL | http://127.0.0.1:3000/ |
 | Administrator | Create a unique administrator account with a strong password |
 
@@ -89,7 +90,7 @@ Use the paths printed by the following command; do not enter a literal dollar-si
 printf 'Database: %s\nRepositories: %s\n' "$HOME/gitea/data/gitea.db" "$HOME/gitea/repositories"
 ```
 
-Review any remaining installer fields before submitting. Do not enable public registration or the built-in SSH server for this local-only setup. After installation, stop the foreground process with Ctrl+C, open the existing configuration with `nano "$HOME/gitea/custom/conf/app.ini"`, and confirm the server values above were retained. Under the existing `[service]` section set `DISABLE_REGISTRATION = true` and under `[security]` confirm `INSTALL_LOCK = true`. Do not duplicate sections or replace generated secrets. Restart with the same web command. Keep the file private.
+Review any remaining installer fields before submitting. Do not enable public registration or the built-in SSH server for this local-only setup. After installation, stop the foreground process with Ctrl+C, open the existing configuration with `nano "$HOME/gitea/custom/conf/app.ini"`, and confirm the server values above were retained. In the existing `[server]` section explicitly set `DISABLE_SSH = true` and `START_SSH_SERVER = false` before restarting. Under the existing `[service]` section set `DISABLE_REGISTRATION = true` and under `[security]` confirm `INSTALL_LOCK = true`. Do not duplicate sections or replace generated secrets. Restart with the same web command. Keep the file private.
 
 ## 4. Verify and create a repository
 

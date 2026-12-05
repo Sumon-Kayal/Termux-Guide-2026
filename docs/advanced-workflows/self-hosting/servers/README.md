@@ -10,9 +10,9 @@ I recommend starting with a service that listens only on the phone. Once it work
 ```bash
 pkg update
 pkg install python curl
-mkdir -p "$HOME/server-demo"
-printf '%s\n' 'Hello from Termux' > "$HOME/server-demo/index.html"
-python -m http.server 8080 --bind 127.0.0.1 --directory "$HOME/server-demo"
+demo_dir=$(mktemp -d "$HOME/server-demo.XXXXXXXX") &&
+  printf '%s\n' 'Hello from Termux' > "$demo_dir/index.html" &&
+  python -m http.server 8080 --bind 127.0.0.1 --directory "$demo_dir"
 ```
 
 In another session:
@@ -43,10 +43,10 @@ ssh -N -L 8080:127.0.0.1:8080 -p 8022 username@PHONE_IP
 
 Then open http://127.0.0.1:8080/ on the computer. Keep the SSH session open. Verify the server host key before trusting it. If SSH was configured to listen only on loopback, remote access will not work; configure a deliberate, key-authenticated LAN listener before using this method.
 
-For an intentionally public-to-the-LAN demo containing no private files, stop the loopback instance and bind to the phone's actual Wi-Fi IP (replace PHONE_IP):
+In the original session (where `demo_dir` is still set), for an intentionally public-to-the-LAN demo containing no private files, stop the loopback instance and bind to the phone's actual Wi-Fi IP (replace PHONE_IP):
 
 ```bash
-python -m http.server 8080 --bind PHONE_IP --directory "$HOME/server-demo"
+python -m http.server 8080 --bind PHONE_IP --directory "$demo_dir"
 ```
 
 Other reachable devices can open http://PHONE_IP:8080/. Stop the demo when finished. Do not use this for sensitive content or router port forwarding.

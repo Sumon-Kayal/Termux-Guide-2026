@@ -61,8 +61,9 @@ VNC is still useful for remote access or if Termux:X11 doesn't work on your devi
 ### Install VNC Server
 
 ```bash
-# Install TigerVNC
-pkg install tigervnc
+# Enable X11 packages, then install TigerVNC
+pkg install x11-repo
+pkg install tigervnc dbus
 
 # Install desktop environment (choose one)
 pkg install xfce4  # Recommended - lightweight
@@ -77,11 +78,22 @@ pkg install openbox  # Minimal
 ### Configure VNC
 
 ```bash
-# Set VNC password
-vncpasswd
+# Set the password at the path used by the Termux wrapper
+mkdir -p "$HOME/.vnc"
+chmod 700 "$HOME/.vnc"
+vncpasswd "$HOME/.vnc/passwd"
+chmod 600 "$HOME/.vnc/passwd"
+```
 
-# This creates ~/.vnc directory and asks for password
-# Enter a password (6-8 characters)
+Before the first launch, configure the selected desktop. If `~/.vnc/xstartup` already exists, back it up and edit it manually rather than overwriting it. For a new configuration, choose one of the commands below and keep it in the foreground:
+
+```bash
+# XFCE (replace startxfce4 with openbox-session for Openbox,
+# or startlxde for LXDE, if installed)
+if [ ! -e "$HOME/.vnc/xstartup" ] && [ ! -L "$HOME/.vnc/xstartup" ]; then
+    printf '#!%s\nexec dbus-launch --exit-with-session startxfce4\n' "$PREFIX/bin/sh" > "$HOME/.vnc/xstartup"
+    chmod 700 "$HOME/.vnc/xstartup"
+fi
 ```
 
 ### Start VNC Server
@@ -100,6 +112,16 @@ vncserver :1 -localhost
 2. Create new connection:
    - Address: `localhost:5901` (5900 + display number)
    - Name: Termux VNC
+
+### Connect from another device (optional)
+
+The loopback-bound VNC server is not directly reachable from another device. Configure a key-authenticated SSH listener reachable on a trusted LAN using the [SSH security guide](security/ssh-security.md) and verify its host key. From your other device:
+
+```bash
+ssh -N -L 127.0.0.1:5901:127.0.0.1:5901 -p 8022 username@PHONE_IP
+```
+
+Keep the SSH session open and connect the remote VNC viewer to `127.0.0.1:5901` on that device. If SSH itself is loopback-only, remote forwarding will not work; do not expose VNC directly.
 
 ### Create Start/Stop Scripts
 
@@ -142,10 +164,11 @@ chmod +x ~/stop-vnc
 ### VNC with XFCE Desktop
 
 ```bash
+# For an existing configuration, back it up before replacing it.
 # Configure XFCE to start with VNC
 cat > ~/.vnc/xstartup << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-startxfce4 &
+exec dbus-launch --exit-with-session startxfce4
 EOF
 
 chmod +x ~/.vnc/xstartup
@@ -179,9 +202,9 @@ vncserver :1 -localhost -geometry 1280x720
 | Method | Performance | Remote Access | Setup Difficulty |
 |--------|-------------|---------------|------------------|
 | **Termux:X11** | ⚡⚡⚡ Excellent | ❌ Local only | 🔧 Medium |
-| **VNC** | ⚡⚡ Good | ✅ Yes | 🔧 Easy |
+| **VNC** | ⚡⚡ Good | Via authenticated SSH tunnel | 🔧 Easy |
 | **No GUI** | ⚡⚡⚡⚡ Best | ✅ SSH | 🔧 Easy |
 
-**Recommendation:** Use Termux:X11 for local GUI apps, VNC for remote access, or command-line for best performance.
+**Recommendation:** Use Termux:X11 for local GUI apps, VNC for local access or authenticated SSH-tunneled remote access, or command-line for best performance.
 
 ---

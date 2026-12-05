@@ -21,9 +21,9 @@ If the package has no candidate, check [repository troubleshooting](../../../ref
 Use a dedicated directory, not your home or shared-storage root:
 
 ```bash
-mkdir -p "$HOME/tunnel-demo"
-printf '%s\n' 'Termux tunnel demo' > "$HOME/tunnel-demo/index.html"
-python -m http.server 8080 --bind 127.0.0.1 --directory "$HOME/tunnel-demo"
+demo_dir=$(mktemp -d "$HOME/tunnel-demo.XXXXXXXX") &&
+  printf '%s\n' 'Termux tunnel demo' > "$demo_dir/index.html" &&
+  python -m http.server 8080 --bind 127.0.0.1 --directory "$demo_dir"
 ```
 
 Open another Termux session and test the origin:
