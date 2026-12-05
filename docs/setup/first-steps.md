@@ -36,8 +36,10 @@ pip install -U "yt-dlp[default]"
 
 **One-liner for power users:**
 ```bash
-termux-setup-storage && pkg update && pkg upgrade -y && pkg install -y python python-pip git neovim ffmpeg mpv proot-distro nodejs openjdk-17 wget curl gh nmap termux-api && pip install -U "yt-dlp[default]" && pkg autoclean
+termux-setup-storage && pkg update && pkg upgrade -y && pkg install -y python python-pip git neovim ffmpeg mpv proot-distro nodejs openjdk-17 wget curl gh nmap && pip install -U "yt-dlp[default]" && pkg autoclean
 ```
+
+For optional Android API access, follow [Termux:API setup](../tools/termux-api.md). F-Droid/GitHub builds need the matching signed companion app as well as the `termux-api` package; Google Play has different built-in methods. The one-liner intentionally does not install the API package alone.
 
 ---
 

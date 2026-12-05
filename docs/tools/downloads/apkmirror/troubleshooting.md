@@ -31,3 +31,7 @@ wget2 \
 > **Compatibility note:** This guide documents a browser-compatible request pattern, not a guarantee that APKMirror will accept every request. Site behavior, anti-bot protections, and signed download links can change.
 
 ---
+
+## HTML, invalid APK or existing output
+
+Use the [validated helper](wget2.md#optional-helper-script) to reject non-APK responses and incomplete ZIP archives without overwriting a previous file. A structurally valid archive is not proof of a trusted signature. Choose a fresh output filename and verify the publisher identity before installation.

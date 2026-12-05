@@ -35,18 +35,18 @@ cat /dev/null > ~/.bash_history && history -c
 
 These commands will **PERMANENTLY DELETE** files and settings. **BACKUP FIRST!**
 
-### Remove AVcleaner & Cache Files
-```bash
-# Remove AVcleaner symlink and directory
-rm -rf $PREFIX/bin/clean
-rm -rf ~/AVcleaner
+### Remove AVcleaner (optional)
 
-# Remove cache and config directories
-rm -rf ~/.cache
-rm -rf ~/.termux
-rm -rf ~/.ssh
-rm -rf ~/.config/mpv
+Only remove the `clean` symlink if it points to the AVcleaner clone you installed. Review `ls -l "$PREFIX/bin/clean"` first. Remove the clone using your file manager after saving any changes.
+
+### Clear package cache
+
+
+```bash
+pkg clean
 ```
+
+Do not delete `~/.ssh`, `~/.termux`, or application configuration directories during cache cleanup. They contain credentials, authorized keys, boot scripts and preferences. Back them up privately before any intentional reset.
 
 ### Nuclear Option - Complete Termux Removal
 ```bash

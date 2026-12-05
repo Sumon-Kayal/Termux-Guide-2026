@@ -29,10 +29,24 @@ I expanded 14 tutorials, using official Gitea, Forgejo, Cloudflare, PRoot-Distro
 - [ ] Test Debian installation, exit/reentry and backup/restore on both supported CLI generations where available.
 - [ ] Test storage access, background-task behavior and wget2 resume with disposable files.
 
+## Review remediation — 5 December 2026
+
+Baseline: 8c2dfe6. I addressed the outstanding inline findings, including duplicated backup and encryption reports, without changing the license or unrelated tutorials.
+
+| Check | Result |
+|---|---|
+| Downloader (Linux Bash, mocked wget2) | Six cases passed: HTML, non-APK ZIP, failed transfer, disallowed origin, structurally valid fixture, existing output preserved |
+| Backup helper (Linux Bash, disposable sibling home/usr) | Missing optional files/directories, repeat runs, self-exclusion and staged restore passed |
+| Upstream research | pkg conditional refresh and termux-tools wake lock confirmed; Python main-package suggestion supports checking Tkinter availability rather than assuming X11-only |
+| APK signature validation | Not implemented; users must verify publisher identity |
+| Native Termux and Android runtime | Pending; no actual device, live APKMirror request, SSH, PRoot GUI or root swap test |
+
+The tests used fixture files, not genuine signed APKs. Full backup recovery requires a compatible installation and separate device testing. Do not treat thread resolution as an on-device test.
+
 ## Outstanding verification
 
 - [ ] Verify current Termux versions, bootstrap tags and package availability upstream.
-- [ ] Validate and address remaining review findings: backup/restore safety, credential deletion, encryption integrity, SSH setup and downloader validation.
+- [ ] Recheck remediation against a fresh automated review; perform actual device verification of SSH, backup/restore and downloader behavior.
 - [ ] Check initial setup and permissions for supported installation sources.
 - [ ] Run syntax checks and test examples in the correct shell.
 - [ ] Test backup and restoration with disposable data.

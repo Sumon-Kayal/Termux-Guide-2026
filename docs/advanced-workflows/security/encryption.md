@@ -22,17 +22,7 @@ gpg secret.txt.gpg
 # Creates: secret.txt
 ```
 
-**Encrypt with password:**
-```bash
-# Install openssl
-pkg install openssl
-
-# Encrypt file
-openssl enc -aes-256-cbc -salt -in file.txt -out file.txt.enc
-
-# Decrypt file
-openssl enc -aes-256-cbc -d -in file.txt.enc -out file.txt
-```
+I recommend the GPG symmetric-encryption recipe above with a strong, unique passphrase and current GnuPG defaults. Do not use `openssl enc -aes-256-cbc` for new protected backups: it lacks ciphertext authentication, and adding PBKDF2 alone does not solve that problem. Decrypt to a new private file and check GPG's exit status before trusting or extracting the result. Never ignore integrity warnings.
 
 ## Password Management
 

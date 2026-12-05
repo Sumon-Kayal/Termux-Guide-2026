@@ -41,13 +41,14 @@ ln -s ~/storage/shared/MyFiles ~/files
 cp myfile.txt ~/storage/downloads/
 
 # Move files
-mv myfile.txt ~/storage/documents/
+mkdir -p "$HOME/storage/shared/Documents"
+mv -i myfile.txt "$HOME/storage/shared/Documents/"
 
 # Keep working copies in Termux home
 mkdir -p ~/projects/myproject
 
 # Archive and move to storage
-tar -czf project.tar.gz myproject/
+tar -czf project.tar.gz -C "$HOME/projects" myproject/
 mv project.tar.gz ~/storage/downloads/
 ```
 
@@ -76,7 +77,7 @@ find ~/storage/shared -name "*.pdf"
 find ~/storage/downloads -mtime -7
 
 # Search for text in files
-grep -r "search term" ~/storage/documents/
+grep -r "search term" "$HOME/storage/shared/Documents/"
 
 # Get file size
 du -h filename

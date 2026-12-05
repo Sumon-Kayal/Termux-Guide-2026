@@ -2,6 +2,12 @@
 
 [Project README](README.md) · [Handbook documentation](docs/README.md)
 
+## 2026-12-05 (review remediation)
+
+- I addressed the remaining review findings with safer backup and staged restore, APK archive validation, private-storage guidance, SSH key and restart instructions, optional package handling, Android reset guidance and authenticated encryption recommendations.
+- I removed anonymous TCP audio and automatic execution of unreviewed AVcleaner code. I corrected upstream assumptions about pkg, wake locks and Tkinter.
+- I recorded disposable Linux regression results and remaining Android/device tests in [TESTING.md](docs/TESTING.md).
+
 ## 2026-12-05 (tutorial completion)
 
 - I expanded 14 short or incomplete guides into task-based tutorials: Gitea, Forgejo, Cloudflare Tunnel, local servers, Debian, PRoot overview and troubleshooting, battery optimization, Android storage, networking/repository/storage errors, GitHub release downloads and wget2.

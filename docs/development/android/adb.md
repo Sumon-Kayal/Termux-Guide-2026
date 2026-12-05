@@ -74,4 +74,15 @@ adb shell "/system/bin/device_config put activity_manager max_phantom_processes 
 ```
 Reboot if it does not take effect. On rooted devices the same commands work with `su -c`.
 
-> **Battery note:** disabling these limits can let stray background processes drain the battery. Re-enable with `adb shell "settings put global settings_enable_monitor_phantom_procs true"`.
+### Restore normal behavior
+
+Disabling these limits can increase battery drain. Restore all changed settings, not only monitoring:
+
+```bash
+adb shell "settings put global settings_enable_monitor_phantom_procs true"
+adb shell "/system/bin/device_config delete activity_manager max_phantom_processes"
+adb shell "/system/bin/device_config set_sync_disabled_for_tests none"
+adb disconnect
+```
+
+Turn off Wireless debugging in Developer Options. If you previously had custom settings, restore the original values instead. Reboot if needed.

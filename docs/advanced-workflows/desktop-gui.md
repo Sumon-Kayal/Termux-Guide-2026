@@ -35,10 +35,13 @@ exit
 
 # Start Termux:X11 and desktop
 termux-x11 :0 &
-pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=-1
+# Audio is optional; do not start an unauthenticated TCP PulseAudio listener.
+# For audio, configure a private Unix socket or authenticated PulseAudio separately.
 
-proot-distro login ubuntu --shared-tmp -- bash -c "export DISPLAY=:0 PULSE_SERVER=127.0.0.1; dbus-launch --exit-with-session startxfce4"
+proot-distro login ubuntu --shared-tmp -- bash -c "export DISPLAY=:0; dbus-launch --exit-with-session startxfce4"
 ```
+
+This example starts the desktop without network audio. I do not enable anonymous TCP audio even on loopback, because other Android applications may reach it. If you need guest audio, follow [PulseAudio authentication guidance](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Network/) using a private socket or cookie authentication.
 
 **Advantages of Termux:X11:**
 - ✅ Better performance than VNC
@@ -136,7 +139,6 @@ chmod +x ~/stop-vnc
 # Configure XFCE to start with VNC
 cat > ~/.vnc/xstartup << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-export PULSE_SERVER=127.0.0.1
 startxfce4 &
 EOF
 

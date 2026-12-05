@@ -11,7 +11,7 @@ virtualenv myenv
 source myenv/bin/activate
 
 # Install common packages
-pip install numpy pandas matplotlib requests flask
+pip install requests flask
 
 # Create requirements file
 pip freeze > requirements.txt
@@ -19,3 +19,7 @@ pip freeze > requirements.txt
 # Deactivate environment
 deactivate
 ```
+
+## Native scientific packages
+
+Standard Linux PyPI wheels may not work on Android. Install Termux-built NumPy with `pkg install python-numpy`; check availability of `python-pandas` and `python-matplotlib` separately. Create a separate environment with `python -m venv --system-site-packages science-env` to access installed system packages; this intentionally reduces isolation. Activate it and test `python -c 'import numpy; print(numpy.__version__)'`. Avoid upgrading system-provided native libraries through pip. See [Termux NumPy package](https://github.com/termux/termux-packages/tree/master/packages/python-numpy).

@@ -34,6 +34,6 @@ apt show package-name       # Package details
 
 **Key Differences:**
 - `pkg` is a wrapper around `apt` with better defaults
-- `pkg` automatically runs `apt update` when needed
+- On APT-based Termux, `pkg install` and `pkg search` conditionally refresh metadata; `pkg upgrade` explicitly updates first. Other commands may not refresh it. Run `pkg update` yourself when troubleshooting stale lists. See [upstream pkg implementation](https://github.com/termux/termux-tools/blob/master/scripts/pkg.in).
 - `pkg` has shorter, more intuitive commands
 - Both can be used interchangeably for most operations

@@ -58,8 +58,11 @@ pkg autoremove -y
 # Check for suspicious processes
 ps aux
 
-# View login attempts (if SSH server running)
-cat $PREFIX/var/log/auth.log
+# If sshd is supervised by termux-services and the log exists:
+if [ -f "$PREFIX/var/log/sv/sshd/current" ]; then
+    tail -n 50 "$PREFIX/var/log/sv/sshd/current"
+fi
+# For a direct test launch, use sshd -D -e from a local terminal.
 
 # Check Termux app permissions in Android settings
 # Remove unnecessary permissions

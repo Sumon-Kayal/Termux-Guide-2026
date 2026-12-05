@@ -55,7 +55,7 @@ A: Re-run `termux-setup-storage` and check Android Settings → Apps → Termux 
 ## Advanced Usage
 
 **Q: Can I run Docker in Termux?**  
-A: Not directly. Docker requires kernel-level features. Use proot-distro instead for containers.
+A: Not directly on a typical unrooted device. PRoot-Distro provides a Linux userland, not kernel-isolated Docker containers or a Docker daemon. See [PRoot overview](../advanced-workflows/proot/overview.md).
 
 **Q: How do I get a desktop environment?**  
 A: Install VNC server and a lightweight desktop (XFCE recommended). See [VNC Server Setup](../advanced-workflows/desktop-gui.md).
@@ -89,7 +89,7 @@ A: Use vim, neovim, nano, or install code-server for VS Code in your browser.
 A: The tools themselves are legal for educational and authorized testing. Using them maliciously is illegal.
 
 **Q: Can others access my Termux if I run an SSH server?**  
-A: SSH may be reachable on network interfaces unless you explicitly restrict it. For local-only access, configure `ListenAddress 127.0.0.1` (and optionally `ListenAddress ::1` for IPv6 loopback) in `$PREFIX/etc/ssh/sshd_config`, remove any non-loopback `ListenAddress` entries, and restart `sshd`. Always use strong passwords and SSH keys.
+A: SSH may be reachable on network interfaces unless you explicitly restrict it. For local-only access, configure `ListenAddress 127.0.0.1` (and optionally `ListenAddress ::1` for IPv6 loopback) in `$PREFIX/etc/ssh/sshd_config`, remove any non-loopback `ListenAddress` entries, and restart `sshd`. Loopback limits network reachability but does not isolate Android apps. Use strong authentication and SSH keys.
 
 **Q: How do I secure my Termux installation?**  
 A: See [Security Best Practices](../advanced-workflows/security/ssh-security.md) section.

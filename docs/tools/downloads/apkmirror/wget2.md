@@ -8,7 +8,7 @@ I explain the workflow from installing wget2 to running the optional helper.
 
 ```bash
 pkg update
-pkg install wget2
+pkg install wget2 unzip
 ```
 
 Verify the installation:
@@ -49,7 +49,7 @@ wget2 \
 
 ## Optional helper script
 
-This repository includes [`scripts/apkmirror/wget2-download.sh`](../../../../scripts/apkmirror/wget2-download.sh), which wraps the same command into a reusable Termux script.
+This repository includes [`scripts/apkmirror/wget2-download.sh`](../../../../scripts/apkmirror/wget2-download.sh), which accepts HTTPS APKMirror URLs, downloads to a temporary file, checks ZIP integrity and the presence of AndroidManifest.xml, then moves the file into place without overwriting an existing output. It requires wget2 and unzip. This is structural validation, not APK signature verification; verify the publisher's signing identity before installing. I recommend the helper instead of direct `-O` commands for safer downloads.
 
 After cloning the repository:
 

@@ -19,26 +19,17 @@ I treat AVcleaner as optional. Review the deletion warnings before considering i
 ## Installation (Optional)
 
 ```bash
-# Clone repository in your chosen working directory
+cd "$HOME"
 git clone https://github.com/RedQueen979/AVcleaner
-cd "AVcleaner"
-
-# Make executable
-chmod +x "AVcleaner.sh"
-
-# Create command using this clone's absolute path (optional)
-ln -s "$PWD/AVcleaner.sh" "$PREFIX/bin/clean"
+cd "$HOME/AVcleaner"
+# Inspect available revisions and the source before selecting one.
+git log --oneline -n 10
+git show HEAD:AVcleaner.sh
 ```
 
-## Usage
+## Usage and source integrity
 
-```bash
-clean  # if you created the symlink
-# Or, from the cloned repository directory:
-./AVcleaner.sh
-```
-
-Keep the clone in place while using the symlink; moving or deleting it breaks the command.
+I do not provide an automatic install or persistent executable symlink for an unreviewed upstream branch. The clone above is for inspection in private Termux storage, not for execution. Select and independently review a specific full commit SHA, verify its provenance and deletion scope, and check out that exact revision before considering any execution. Do not run `git pull` and automatically execute updated scripts. No upstream revision has been independently audited for this handbook; use `pkg clean` for ordinary cache cleanup. Shared storage is unsuitable for executable scripts and symlinks.
 
 ## When NOT to Use
 

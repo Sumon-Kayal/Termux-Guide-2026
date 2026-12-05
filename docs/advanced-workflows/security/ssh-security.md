@@ -19,6 +19,8 @@ ssh-keygen -t rsa -b 4096 -C "your@email.com"
 ```
 
 **Copy public key to server:**
+
+Port 22 is typical for a conventional remote Linux server. Use port 8022 for a default Termux SSH server; verify the actual port and host key first.
 ```bash
 # View your public key
 cat ~/.ssh/id_ed25519.pub
@@ -26,8 +28,11 @@ cat ~/.ssh/id_ed25519.pub
 # Copy to remote server
 ssh-copy-id -p 22 user@remote-server
 
-# Or manually
-cat ~/.ssh/id_ed25519.pub | ssh user@remote-server "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+# For a default Termux server instead:
+ssh-copy-id -p 8022 user@PHONE_IP
+
+# Or manually, for a conventional remote Linux server:
+cat ~/.ssh/id_ed25519.pub | ssh user@remote-server 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys'
 ```
 
 **Configure SSH client:**
@@ -65,16 +70,15 @@ passwd
 ```
 
 **Disable password login (SSH keys only):**
-```bash
-# Edit sshd config
-nano $PREFIX/etc/ssh/sshd_config
 
-# Find and change:
+Keep a local Termux terminal open and verify public-key login from another session before disabling password authentication. Back up the config with `cp -i "$PREFIX/etc/ssh/sshd_config" "$PREFIX/etc/ssh/sshd_config.before-hardening"`. Edit the existing config with `nano "$PREFIX/etc/ssh/sshd_config"`; these are configuration directives, not shell commands:
+
+```text
+Port 8022
 PasswordAuthentication no
+KbdInteractiveAuthentication no
 PermitRootLogin no
 PubkeyAuthentication yes
-
-# Restart SSH server
-pkill sshd
-sshd
 ```
+
+Check syntax with `sshd -t` before restarting. For a supervised service use `sv restart sshd` from a local Termux terminal. For a manually started daemon, identify the listener process, stop it from the local terminal, and run `sshd` again. Do not kill your only remote session. Test a new key-authenticated connection; restore the saved config from the local terminal if needed.

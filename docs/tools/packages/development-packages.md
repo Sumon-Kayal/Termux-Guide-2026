@@ -12,12 +12,14 @@ pkg install -y \
   mount-utils autoconf automake \
   bison flex libtool m4 pcre \
   silversearcher-ag apache2 apr apr-util \
-  fish libxslt python-lxml python-tkinter
+  fish libxslt python-lxml
 
 # Cleanup
 pkg update -y && pkg upgrade -y
 apt clean && pkg clean && pkg autoclean && apt autoremove -y
 ```
+
+For optional GUI Python support, run `apt-cache policy python-tkinter`, then `pkg install python-tkinter` if a candidate exists. Tkinter is suggested by the [main Python package](https://github.com/termux/termux-packages/blob/master/packages/python/build.sh); a working graphical display is a separate prerequisite (see [desktop GUI](../../advanced-workflows/desktop-gui.md)). Do not assume the X11 repository is always required for the Python subpackage itself.
 
 **Use cases:**
 - **Development:** autoconf, automake, libtool
@@ -33,9 +35,10 @@ For running git servers, tunnels, and reverse proxies directly on-device:
 pkg install -y \
   tor which mandoc deno \
   cloudflared nginx caddy \
-  tmux dnsutils golang openssl-tool \
-  gitea forgejo
+  tmux dnsutils golang openssl-tool
 ```
+
+Install Git servers individually only after checking `apt-cache policy gitea` and `apt-cache policy forgejo`. See the [Gitea tutorial](../../advanced-workflows/self-hosting/gitea/README.md) and [Forgejo tutorial](../../advanced-workflows/self-hosting/forgejo/README.md) for compatible alternatives.
 
 **What each one is for:**
 - **tor** — Tor client; needed for hidden-service-based self-hosting without a public IP
@@ -51,7 +54,7 @@ pkg install -y \
 - **gitea / forgejo** — lightweight self-hosted Git servers (Forgejo is the community-driven Gitea fork)
 
 > **Security Warning:**
-> - **Bind services to 127.0.0.1** unless you intentionally need external access. Services like nginx, caddy, and gitea default to listening on all interfaces, which can expose them to your local network.
+> - **Bind services to 127.0.0.1** unless you intentionally need external access. Loopback does not isolate Android apps from one another; require authentication for sensitive services. Services like nginx, caddy, and gitea default to listening on all interfaces, which can expose them to your local network.
 > - **Use strong authentication** for Gitea/Forgejo admin accounts. These services are designed for production use and should never have weak or default credentials.
 > - **Cloudflare Tunnel exposes your device to the internet.** Only use cloudflared if you understand that it creates a public tunnel through Cloudflare's network to your local service.
 > - **Note:** Forgejo may not be available in default Termux repos on all architectures. If `pkg install forgejo` fails, you'll need to build it from source or use Gitea instead.

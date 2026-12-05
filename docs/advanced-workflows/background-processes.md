@@ -6,25 +6,27 @@ I collected these examples for long-running tasks. Android can still terminate p
 
 ## Create Swap File (for low RAM devices)
 
-**⚠️ CRITICAL: Requires ROOT access - Will NOT work on non-rooted devices!**
+**⚠️ Root-only:** Install the required tools in Termux first. Enter an elevated shell (`tsu` on a supported rooted device), run `id -u` and verify it returns `0` before continuing. Confirm `PREFIX` still points to the original Termux usr directory, and that the device kernel supports swap files. Root does not guarantee support; do not create swap on shared storage.
 
 ```bash
-# ⚠️ This section requires root/tsu access
-# On non-rooted devices, these commands will fail silently
+# Enter an elevated shell on a rooted device first; verify id -u prints 0.
+# Kernel/filesystem/SELinux may still reject swap. Stop on any error.
+# Preserve the actual Termux prefix before elevation, and substitute it if necessary.
+# Do not run these commands on an existing swap file.
 
 # Create 1GB swap file (requires root)
-fallocate -l 1G $PREFIX/var/swapfile
-chmod 600 $PREFIX/var/swapfile
-mkswap $PREFIX/var/swapfile
+fallocate -l 1G "$PREFIX/var/swapfile"
+chmod 600 "$PREFIX/var/swapfile"
+mkswap "$PREFIX/var/swapfile"
 
 # Enable swap (requires root - will fail without root)
-swapon $PREFIX/var/swapfile
+swapon "$PREFIX/var/swapfile"
 
 # Check swap status
 free -h
 
 # To disable swap
-swapoff $PREFIX/var/swapfile
+swapoff "$PREFIX/var/swapfile"
 ```
 
 **Important Notes:**
@@ -86,7 +88,7 @@ Repeat the same process for each app.
 
 ## Keep Termux Running in the Background (Wake Lock)
 
-Even with battery optimization disabled, Android can still suspend Termux's CPU access once the screen is off or the app is backgrounded. `termux-wake-lock` (from the `termux-api` package) requests a partial wake lock so long-running jobs (servers, syncs, backups, `sshd`) keep executing:
+Even with battery optimization disabled, Android can still suspend Termux's CPU access once the screen is off or the app is backgrounded. `termux-wake-lock` (provided by `termux-tools`, not the Termux:API companion; see [upstream command](https://github.com/termux/termux-tools/blob/master/scripts/termux-wake-lock.in)) requests a partial wake lock so long-running jobs (servers, syncs, backups, `sshd`) keep executing:
 
 ```bash
 # Acquire wake lock - keep CPU active while Termux is backgrounded
@@ -141,9 +143,22 @@ mkdir -p ~/.termux/boot
 
 ### Create Boot Script
 
-This example allows SSH only from the device itself on port 8022 and requires a public key in `~/.ssh/authorized_keys`; password, keyboard-interactive, and root login are disabled. Follow [SSH key setup](security/ssh-security.md#ssh-key-setup) first. The script replaces `$PREFIX/etc/ssh/sshd_config` with the local-only configuration below, removing existing listen entries, includes, and overrides. Save any custom configuration before enabling it:
+This example allows SSH only from the device itself on port 8022 and requires a public key in `~/.ssh/authorized_keys`; password, keyboard-interactive, and root login are disabled. Follow [SSH key setup](security/ssh-security.md#ssh-key-setup) first. Install OpenSSH and place the local client's public key in this device's authorized_keys before disabling password login. Loopback prevents direct LAN access but does not isolate apps on the device. The script replaces `$PREFIX/etc/ssh/sshd_config` with the local-only configuration below, removing existing listen entries, includes, and overrides. Save any custom configuration before enabling it:
 
 ```bash
+pkg install openssh
+command -v termux-wake-lock
+# Use an existing, reviewed public key; never copy the private key.
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+if [ -s "$HOME/.ssh/id_ed25519.pub" ]; then
+  touch "$HOME/.ssh/authorized_keys"
+  chmod 600 "$HOME/.ssh/authorized_keys"
+  key=$(cat "$HOME/.ssh/id_ed25519.pub")
+  grep -Fqx -- "$key" "$HOME/.ssh/authorized_keys" || printf '%s\n' "$key" >> "$HOME/.ssh/authorized_keys"
+else
+  echo 'Generate or copy the intended client public key first.' >&2
+fi
 cp -n "$PREFIX/etc/ssh/sshd_config" "$PREFIX/etc/ssh/sshd_config.before-boot"
 ```
 
@@ -152,6 +167,8 @@ cp -n "$PREFIX/etc/ssh/sshd_config" "$PREFIX/etc/ssh/sshd_config.before-boot"
 cat > ~/.termux/boot/start-sshd << 'EOF'
 #!/data/data/com.termux/files/usr/bin/sh
 set -e
+[ -s "$HOME/.ssh/authorized_keys" ] || exit 1
+command -v termux-wake-lock >/dev/null
 cat > "$PREFIX/etc/ssh/sshd_config" << 'SSH_CONFIG'
 Port 8022
 ListenAddress 127.0.0.1
@@ -219,6 +236,7 @@ The backup requests the shared wake lock before waiting and running `tar`. Only 
 [Boot scripts](#termuxboot-setup) work, but if a service crashes it stays dead until you restart it manually. `termux-services` uses a supervisor called **runit** that watches your services and automatically restarts them if they crash. It also gives you clean commands to start, stop, and check services — instead of hunting down process IDs with `pkill`.
 
 **When to use which:**
+
 | Situation | Use |
 |---|---|
 | One-time setup tasks on boot (wake lock, tmux init) | [Boot scripts](#termuxboot-setup) |
@@ -306,7 +324,7 @@ sv status myserver
 
 > **Important:** Use `exec` (not just the command) in your run script. This makes runit properly track the process so it can restart it cleanly.
 >
-> **Note:** This example binds to localhost (127.0.0.1) only, making it accessible only from your device. This is appropriate for local testing and development.
+> **Note:** This example binds to localhost (127.0.0.1) only, preventing direct LAN connections. Other apps on the same device may access loopback; serve only non-sensitive demo files or require authentication.
 
 ---
 

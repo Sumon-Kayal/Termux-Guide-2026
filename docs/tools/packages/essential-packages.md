@@ -14,7 +14,7 @@ pkg install -y \
   mpv neovim ffmpeg ytui-music sox vlc \
   git iproute2 android-tools tsu neofetch \
   wget cmake make curl gh parted bash \
-  nmap termux-api gdrive-downloader \
+  nmap termux-api \
   nodejs rust
 
 # Cleanup
@@ -37,7 +37,7 @@ apt clean && pkg clean && pkg autoclean && apt autoremove -y
   pkg install mpv ffmpeg -y
   ```
 
-- **`gdrive-downloader`** - May be unavailable on some mirrors; primarily in `tur-repo`
+- **`gdrive-downloader`** - Optional; check availability independently with `apt-cache policy gdrive-downloader`. It may be unavailable in your enabled repositories; only enable a trusted optional repository if you need it.
   ```bash
   # If not found, ensure tur-repo is enabled
   pkg install tur-repo
