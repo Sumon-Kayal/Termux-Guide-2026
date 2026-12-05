@@ -4,6 +4,18 @@
 
 I use this page to distinguish recorded checks from tests still needed. A documented command is not a guarantee that it works on every device or installation source.
 
+## Second CodeRabbit follow-up — 5 December 2026
+
+Review baseline: `d2e3ec2`; 28 new inline findings. I kept the working AVcleaner workflow and pinned the statically inspected upstream commit `4163d4f17b7a07116e40ea2f25a12f4071fe2df0` (script blob `ac89eccebafdb0bb841d8bdf4cce2a37e998b8a8`). The exact revision has not been executed on a device in this pass.
+
+| Check | Result |
+|---|---|
+| Backup script (retrieved source copied into disposable Linux fixture) | Bash syntax passed; valid sibling layout archived real home/usr data, excluded backup directory; symlinked home, symlinked prefix and missing home rejected |
+| File preservation | Bash noclobber preserved an existing requirements file; unique demo directories preserved existing example files |
+| Upstream checks | Termux TigerVNC wrapper, AOSP device_config, native uv packaging and ARM64 OCI image documentation consulted |
+| Boot encryption | Private archive; manual interactive GnuPG export only, no unattended passphrase |
+| Full checkout, CodeRabbit CLI, CI and Android runtime | Not run locally; the sandbox could not resolve GitHub. Native VNC, SSH, ADB and AVcleaner runtime tests remain pending. |
+
 ## CodeRabbit follow-up — 5 December 2026
 
 Review baseline: [6bfec2c](https://github.com/Sumon-Kayal/Termux-Guide-2026/commit/6bfec2c53ced7fb78d7d2141f3c56451aa3aff3f). Remediation snapshot: [58a7ae8](https://github.com/Sumon-Kayal/Termux-Guide-2026/commit/58a7ae859ac7ac583e436540fbe39012b04f3583).

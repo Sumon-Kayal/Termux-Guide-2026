@@ -2,6 +2,12 @@
 
 [Project README](README.md) · [Handbook documentation](docs/README.md)
 
+## 2026-12-05 (second CodeRabbit follow-up)
+
+- I addressed 28 new inline findings, including private boot backups, VNC setup and authenticated remote access, non-overwriting examples, Android settings preservation, native package prerequisites, and the backup layout guard.
+- AVcleaner remains optional. Its guide now names a statically inspected upstream revision and verifies both the checkout and script contents before execution through the documented launcher.
+- I recorded disposable Linux checks and outstanding device verification in [TESTING.md](docs/TESTING.md).
+
 ## 2026-12-05 (CodeRabbit follow-up)
 
 - I addressed 40 actionable findings from the review of `6bfec2c`, including 38 initially open threads and two non-root PRoot execution findings in the review summary.

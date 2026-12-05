@@ -8,7 +8,7 @@ I use AVcleaner as an optional interactive cleanup tool, and I have confirmed th
 
 ## What is AVcleaner?
 
-[AVcleaner](https://github.com/RedQueen979/AVcleaner) is an interactive Termux cleanup script. Its [source](https://github.com/RedQueen979/AVcleaner/blob/main/AVcleaner.sh) offers to:
+[AVcleaner](https://github.com/RedQueen979/AVcleaner) is an interactive Termux cleanup script. Its [source](https://github.com/RedQueen979/AVcleaner/blob/4163d4f17b7a07116e40ea2f25a12f4071fe2df0/AVcleaner.sh) offers to:
 
 - Clear downloaded package caches with `apt-get clean`.
 - Delete files recursively under `/data/data/com.termux/files/home/tmp/`.

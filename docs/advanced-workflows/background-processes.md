@@ -214,9 +214,12 @@ termux-wake-lock
 sleep 60  # Wait for system to fully boot
 umask 077
 source_name=important-files  # Replace with your existing directory name under HOME.
+case "$source_name" in ""|.|..|.termux-backups|*/*) exit 1 ;; esac
 [ -d "$HOME/$source_name" ] && [ ! -L "$HOME/$source_name" ] || exit 1
 backup_dir="$HOME/.termux-backups"
+[ ! -L "$backup_dir" ] || exit 1
 mkdir -p "$backup_dir" || exit 1
+chmod 700 "$backup_dir" || exit 1
 archive="$backup_dir/auto-backup-$(date +%Y%m%d).tar.gz"
 tmp_archive=$(mktemp "$backup_dir/.auto-backup.XXXXXX.tar.gz") || exit 1
 trap 'rm -f -- "$tmp_archive"' EXIT
