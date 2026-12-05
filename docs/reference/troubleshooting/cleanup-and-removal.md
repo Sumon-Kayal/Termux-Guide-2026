@@ -49,7 +49,8 @@ Only remove the shortcut if it points to the AVcleaner clone you installed. The 
 
 ```bash
 if [ -L "$PREFIX/bin/clean" ] &&
-   [ "$(readlink "$PREFIX/bin/clean")" = "$HOME/AVcleaner/AVcleaner.sh" ]; then
+   { [ "$(readlink "$PREFIX/bin/clean")" = "$HOME/AVcleaner/AVcleaner.sh" ] ||
+     [ "$(readlink "$PREFIX/bin/clean")" = "$HOME/AVcleaner/run-reviewed.sh" ]; }; then
     rm -- "$PREFIX/bin/clean"
 fi
 ```
