@@ -10,8 +10,8 @@ I keep these workflows separate because they may need extra packages, permission
 |---|---|
 | [Proot overview](proot/overview.md) | Choose a distribution |
 | [Ubuntu](proot/ubuntu.md) | Ubuntu environment |
-| [Debian](proot/debian.md) | Debian starting point |
-| [Proot troubleshooting](proot/troubleshooting.md) | Related troubleshooting |
+| [Debian](proot/debian.md) | Install, configure and back up Debian |
+| [Proot troubleshooting](proot/troubleshooting.md) | Diagnose guest and host failures |
 | [Desktop GUI](desktop-gui.md) | Termux:X11 and VNC |
 | [Background processes](background-processes.md) | Boot scripts, services and tmux |
 | [Battery and optimization](battery.md) | Background restrictions |
@@ -20,10 +20,10 @@ I keep these workflows separate because they may need extra packages, permission
 
 | Guide | Purpose |
 |---|---|
-| [Gitea](self-hosting/gitea/README.md) | Package starting point |
-| [Forgejo](self-hosting/forgejo/README.md) | Package starting point |
-| [Cloudflare](self-hosting/cloudflare/README.md) | Planned tunnel notes |
-| [Servers](self-hosting/servers/README.md) | Links to server guides |
+| [Gitea](self-hosting/gitea/README.md) | Local Git service with SQLite |
+| [Forgejo](self-hosting/forgejo/README.md) | Local Git service with SQLite |
+| [Cloudflare](self-hosting/cloudflare/README.md) | Quick and managed tunnels with access controls |
+| [Servers](self-hosting/servers/README.md) | Local HTTP server, SSH forwarding and LAN access |
 
 ## Security and recovery
 

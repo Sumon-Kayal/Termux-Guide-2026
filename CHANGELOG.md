@@ -2,6 +2,12 @@
 
 [Project README](README.md) · [Handbook documentation](docs/README.md)
 
+## 2026-12-05 (tutorial completion)
+
+- I expanded 14 short or incomplete guides into task-based tutorials: Gitea, Forgejo, Cloudflare Tunnel, local servers, Debian, PRoot overview and troubleshooting, battery optimization, Android storage, networking/repository/storage errors, GitHub release downloads and wget2.
+- I separated native Termux commands from guest Linux commands, documented package availability checks, local-first service binding, SQLite setup, verification, backups and troubleshooting.
+- I updated the advanced workflow index and recorded upstream research and remaining device tests. Translation placeholders are not part of this tutorial pass.
+
 ## 2026-12-05 (documentation organization)
 
 - I reorganized the main README and section indexes around beginner-friendly navigation and first-person author voice.

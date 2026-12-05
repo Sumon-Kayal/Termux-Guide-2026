@@ -20,6 +20,15 @@ Baseline: [56ab346](https://github.com/Sumon-Kayal/Termux-Guide-2026/commit/56ab
 
 The version and package notes from September 2026 are not newly verified release information.
 
+## Tutorial completion — 5 December 2026
+
+I expanded 14 tutorials, using official Gitea, Forgejo, Cloudflare, PRoot-Distro, Termux and GitHub documentation as references. These are documentation-level instructions, not recorded device tests. The exact native package candidates for Gitea and Forgejo were not verified on a Termux installation; the guides include conditional availability checks and a supported Linux alternative.
+
+- [ ] Test Gitea and Forgejo initialization, private clone and backup on a disposable device.
+- [ ] Test Quick Tunnel and managed Access policy with a harmless origin and unauthorized client.
+- [ ] Test Debian installation, exit/reentry and backup/restore on both supported CLI generations where available.
+- [ ] Test storage access, background-task behavior and wget2 resume with disposable files.
+
 ## Outstanding verification
 
 - [ ] Verify current Termux versions, bootstrap tags and package availability upstream.
