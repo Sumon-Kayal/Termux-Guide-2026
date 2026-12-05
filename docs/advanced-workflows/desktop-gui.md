@@ -9,6 +9,7 @@ I cover Termux:X11 and VNC separately so you can choose the setup that fits your
 **Termux:X11** provides better performance than VNC for GUI applications.
 
 **Installation:**
+
 ```bash
 # Install Termux:X11 app from GitHub
 # Download: https://github.com/termux/termux-x11/releases
@@ -21,6 +22,7 @@ pkg install pulseaudio
 ```
 
 **Using with Proot-Distro:**
+
 ```bash
 # Install a Linux distribution
 pkg install proot-distro
@@ -102,6 +104,7 @@ vncserver :1 -localhost
 ### Create Start/Stop Scripts
 
 **Start VNC:**
+
 ```bash
 cat > ~/start-vnc << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
@@ -113,6 +116,7 @@ chmod +x ~/start-vnc
 ```
 
 **Stop VNC:**
+
 ```bash
 cat > ~/stop-vnc << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash

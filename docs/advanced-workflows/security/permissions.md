@@ -9,6 +9,7 @@ I group network checks, file permissions and routine maintenance in this guide.
 **Check open ports:**
 
 Install `net-tools` and `iproute2` if needed. Android 10 and newer restrict `/proc/net` for ordinary apps; `netstat` may require root, and `ss` may also be blocked by Android/SELinux. Neither is guaranteed on unrooted devices. For your own HTTP service, test its known address and port with `curl` instead.
+
 ```bash
 # List all open ports
 netstat -tuln
@@ -21,6 +22,7 @@ netstat -tuln | grep :8080
 ```
 
 **Firewall (requires root):**
+
 ```bash
 # Note: Most users don't need this without root
 # Android manages network permissions

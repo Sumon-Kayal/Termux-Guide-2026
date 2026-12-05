@@ -35,6 +35,7 @@ swapoff "$PREFIX/var/swapfile"
 - 💡 **Alternative:** Close background apps, use lighter packages, disable unused services
 
 **Non-Root Memory Optimization:**
+
 ```bash
 # Use lighter alternatives
 pkg install busybox  # Lighter than full coreutils
@@ -191,6 +192,7 @@ chmod +x ~/.termux/boot/start-sshd
 ### More Boot Script Examples
 
 **Start Syncthing on boot:**
+
 ```bash
 cat > ~/.termux/boot/start-syncthing << 'EOF'
 #!/data/data/com.termux/files/usr/bin/sh
@@ -202,6 +204,7 @@ chmod +x ~/.termux/boot/start-syncthing
 ```
 
 **Run backup script on boot:**
+
 ```bash
 cat > ~/.termux/boot/backup << 'EOF'
 #!/data/data/com.termux/files/usr/bin/sh
@@ -343,15 +346,18 @@ tmux is a "terminal multiplexer" that lets you detach from a terminal session an
 With tmux you can also split your terminal into multiple panes (side by side), which is useful when you want to run a server in one pane and write code in another.
 
 **Step 1 — Install:**
+
 ```bash
 pkg install tmux
 ```
 
 **Step 2 — Start a named session:**
+
 ```bash
 tmux new -s main
 # "main" is just a name — you can call it anything
 ```
+
 You're now inside a tmux session. You can detach and return while Termux and the tmux server remain alive; force-stopping Termux or Android killing its processes can end the session.
 
 **Step 3 — The key you need to know:**
@@ -375,6 +381,7 @@ All tmux commands start with **Ctrl+B** (press Ctrl and B together, then release
 **Step 4 — Optional: Make tmux more comfortable**
 
 Create a config file to enable mouse scrolling and other improvements:
+
 ```bash
 cat > ~/.tmux.conf << 'EOF'
 # Enable mouse support (lets you click to switch panes and scroll)
@@ -390,11 +397,13 @@ set -g base-index 1
 bind r source-file ~/.tmux.conf \; display "Config reloaded!"
 EOF
 ```
+
 Apply it immediately: `tmux source-file ~/.tmux.conf` (or just close and reopen tmux).
 
 **Step 5 — Start tmux automatically on boot (optional)**
 
 Combined with [Termux:Boot](#termuxboot-setup), tmux can start a persistent session every time your phone turns on:
+
 ```bash
 cat > ~/.termux/boot/start-tmux << 'EOF'
 #!/data/data/com.termux/files/usr/bin/sh

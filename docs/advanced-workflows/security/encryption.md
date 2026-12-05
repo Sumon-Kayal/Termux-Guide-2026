@@ -7,6 +7,7 @@ I cover file encryption and password management here. Review the pending securit
 ## File Encryption
 
 **Encrypt files with GPG:**
+
 ```bash
 # Install GPG
 pkg install gnupg
@@ -27,6 +28,7 @@ I recommend the GPG symmetric-encryption recipe above with a strong, unique pass
 ## Password Management
 
 **Using pass (Unix password manager):**
+
 ```bash
 # Install pass
 pkg install pass

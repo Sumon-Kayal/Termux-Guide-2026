@@ -7,22 +7,26 @@ I split Ubuntu setup into installation, login and optional extras. Pay attention
 Run a full Ubuntu environment inside Termux (no root required).
 
 ## Install Ubuntu
+
 ```bash
 pkg install proot-distro
 proot-distro install ubuntu
 ```
 
 **Installation location:**
+
 ```
 $PREFIX/var/lib/proot-distro/containers/ubuntu/rootfs/
 ```
 
 ## Login to Ubuntu
+
 ```bash
 proot-distro login ubuntu
 ```
 
 ## Ubuntu Initial Setup
+
 ```bash
 # Update Ubuntu packages
 apt-get update -y && apt-get dist-upgrade -y
@@ -68,11 +72,13 @@ sudo apt install vlc synaptic -y
 - Or use VNC server (easier for beginners)
 
 ## QEMU Support (Optional)
+
 ```bash
 apt-get install qemu-system-aarch64 -y
 ```
 
 ## Exit Ubuntu
+
 ```bash
 exit
 ```

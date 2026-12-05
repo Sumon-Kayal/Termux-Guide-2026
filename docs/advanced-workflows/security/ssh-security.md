@@ -7,6 +7,7 @@ I recommend reviewing key setup and secure SSH configuration before enabling rem
 ## SSH Key Setup
 
 **Generate SSH Key:**
+
 ```bash
 # Generate new SSH key
 ssh-keygen -t ed25519 -C "your@email.com"
@@ -21,6 +22,7 @@ ssh-keygen -t rsa -b 4096 -C "your@email.com"
 **Copy public key to server:**
 
 Port 22 is typical for a conventional remote Linux server. Use port 8022 for a default Termux SSH server; verify the actual port and host key first.
+
 ```bash
 # View your public key
 cat ~/.ssh/id_ed25519.pub
@@ -36,6 +38,7 @@ cat ~/.ssh/id_ed25519.pub | ssh user@remote-server 'umask 077; mkdir -p ~/.ssh; 
 ```
 
 **Configure SSH client:**
+
 ```bash
 # Create SSH config only if it does not exist
 mkdir -p ~/.ssh
@@ -67,6 +70,7 @@ ssh myserver
 ## Secure Termux Installation
 
 **Set Termux password:**
+
 ```bash
 # Set password (for SSH access)
 passwd
