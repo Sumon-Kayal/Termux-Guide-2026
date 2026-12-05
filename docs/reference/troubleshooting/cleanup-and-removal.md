@@ -80,6 +80,6 @@ rm -rf /data/data/com.termux/files/usr
 **After running this, you must:**
 1. Close Termux completely
 2. Clear app data from Android settings
-3. Reinstall Termux from F-Droid
+3. Reopen the existing Termux app to bootstrap a fresh environment. To switch sources instead, verify an external recovery backup before uninstalling Termux and all its add-ons; follow the [installation guide](../../setup/installation.md).
 
 ---

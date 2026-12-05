@@ -58,7 +58,7 @@ apt clean && pkg clean && pkg autoclean && apt autoremove -y
 
   ```bash
   # Instead of installing multiple Python versions:
-  pip install uv  # Modern Python version manager
+  pkg install uv  # Native Termux package
   
   # Or use mise (universal version manager)
   curl https://mise.run | sh

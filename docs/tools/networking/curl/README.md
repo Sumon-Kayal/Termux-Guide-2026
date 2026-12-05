@@ -7,6 +7,9 @@ I collected general curl and wget examples here for everyday downloads.
 ## Download Tools
 
 ```bash
+# Install the download tools
+pkg install wget curl
+
 # Download file with wget
 wget https://example.com/file.zip
 

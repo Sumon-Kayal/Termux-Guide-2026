@@ -27,9 +27,10 @@ A typical installation exposes shared, downloads, dcim, pictures, music and movi
 
 
 ```bash
-printf '%s\n' 'Termux storage test' > "$HOME/storage-test.txt"
-cp -i "$HOME/storage-test.txt" "$HOME/storage/downloads/termux-storage-test.txt"
-ls -l "$HOME/storage/downloads/termux-storage-test.txt"
+test_file=$(mktemp "$HOME/storage-test.XXXXXXXX") &&
+  printf '%s\n' 'Termux storage test' > "$test_file" &&
+  cp -i "$test_file" "$HOME/storage/downloads/${test_file##*/}.txt" &&
+  ls -l "$HOME/storage/downloads/${test_file##*/}.txt"
 ```
 
 The file should appear in the Android Downloads folder. The -i option asks before overwriting an existing file.

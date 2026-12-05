@@ -114,8 +114,10 @@ When it asks if you want to change your default shell, say **yes**.
 
 **Step 3 — Verify zsh is your default:**
 
+Open a new Termux session first; the installer can temporarily set `SHELL=zsh` in its own session.
+
 ```bash
-echo $SHELL
+echo "$SHELL"
 # Should show: /data/data/com.termux/files/usr/bin/zsh
 ```
 

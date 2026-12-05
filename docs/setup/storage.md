@@ -38,7 +38,7 @@ ln -s ~/storage/shared/MyFiles ~/files
 
 ```bash
 # Copy files to Android storage
-cp myfile.txt ~/storage/downloads/
+cp -i myfile.txt ~/storage/downloads/
 
 # Move files
 mkdir -p "$HOME/storage/shared/Documents"
@@ -59,7 +59,7 @@ Keep project working copies under `~/projects`; use shared storage to copy or ex
 
 ```bash
 # Make a file accessible to Android apps
-cp document.pdf ~/storage/downloads/
+cp -i document.pdf ~/storage/downloads/
 
 # Access file shared by Android app
 cat ~/storage/downloads/shared-file.txt

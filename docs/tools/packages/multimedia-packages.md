@@ -6,6 +6,12 @@ I grouped media tools by task, including yt-dlp and FFmpeg.
 
 ## yt-dlp Installation
 
+Install the Python prerequisites first:
+
+```bash
+pkg install python python-pip
+```
+
 **Option 1: Stable Release**
 
 ```bash
@@ -26,7 +32,7 @@ pip install yturl
 
 # Modern Python package managers
 pip install pipx pip-tools
-pipx install uv
+pkg install uv
 ```
 
 ## FFmpeg Quick Reference

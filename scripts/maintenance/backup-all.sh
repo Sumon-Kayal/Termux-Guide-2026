@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 root=$(dirname -- "$HOME")
-if [[ "$HOME" != "$root/home" || "${PREFIX:-}" != "$root/usr" || ! -d "$PREFIX" ]]; then
+if [[ "$HOME" != "$root/home" || "${PREFIX:-}" != "$root/usr" || ! -d "$HOME" || ! -d "$PREFIX" || -L "$HOME" || -L "$PREFIX" ]]; then
     echo 'Expected sibling Termux home and usr directories; refusing backup.' >&2
     exit 1
 fi
