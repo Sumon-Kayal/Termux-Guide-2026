@@ -35,9 +35,9 @@ You don't need a PC. Android 11+ lets you use ADB wirelessly from Termux itself.
 
 > **⚠️ Warning:** This uses a debug command (`set_sync_disabled_for_tests`) that disables Android's configuration sync. If you have issues after a system update or want to restore normal behavior, run:
 > ```bash
-> adb shell "settings put global settings_enable_monitor_phantom_procs true"
-> adb shell "/system/bin/device_config delete activity_manager max_phantom_processes"
-> adb shell "/system/bin/device_config set_sync_disabled_for_tests none"
+> adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor_phantom_procs true"
+> adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config delete activity_manager max_phantom_processes"
+> adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config set_sync_disabled_for_tests none"
 > ```
 
 **Step 1 — Enable Developer Options on your phone:**
@@ -64,13 +64,15 @@ adb connect DEVICE_IP:CONNECT_PORT
 ```
 
 **Step 4 — Disable phantom process monitoring:**
+
+Confirm the intended target with `adb devices -l`. Use its current connection port for every configuration and restore command; reconnect if the port changes.
 ```bash
 # Android 12L and above
-adb shell "settings put global settings_enable_monitor_phantom_procs false"
+adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor_phantom_procs false"
 
 # Android 12 (and to raise the 32-process limit on any version)
-adb shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
-adb shell "/system/bin/device_config put activity_manager max_phantom_processes 2147483647"
+adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
+adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config put activity_manager max_phantom_processes 2147483647"
 ```
 Reboot if it does not take effect. On rooted devices the same commands work with `su -c`.
 
@@ -79,10 +81,10 @@ Reboot if it does not take effect. On rooted devices the same commands work with
 Disabling these limits can increase battery drain. Restore all changed settings, not only monitoring:
 
 ```bash
-adb shell "settings put global settings_enable_monitor_phantom_procs true"
-adb shell "/system/bin/device_config delete activity_manager max_phantom_processes"
-adb shell "/system/bin/device_config set_sync_disabled_for_tests none"
-adb disconnect
+adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor_phantom_procs true"
+adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config delete activity_manager max_phantom_processes"
+adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config set_sync_disabled_for_tests none"
+adb disconnect DEVICE_IP:CONNECT_PORT
 ```
 
 Turn off Wireless debugging in Developer Options. If you previously had custom settings, restore the original values instead. Reboot if needed.

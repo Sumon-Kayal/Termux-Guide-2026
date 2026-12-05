@@ -8,12 +8,15 @@ I organized common Git commands into setup and everyday repository operations.
 
 **Initial Setup:**
 ```bash
+# Install Git and the example editor
+pkg install git neovim
+
 # Configure Git
 git config --global user.name "Your Name"
 git config --global user.email "your@email.com"
 
 # Set default editor
-git config --global core.editor "vim"
+git config --global core.editor "nvim"
 
 # Cache credentials (1 hour)
 git config --global credential.helper 'cache --timeout=3600'
@@ -23,6 +26,7 @@ git config --global credential.helper 'cache --timeout=3600'
 ```bash
 # Clone repository
 git clone https://github.com/user/repo.git
+cd repo
 
 # Check status
 git status

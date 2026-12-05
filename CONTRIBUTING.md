@@ -7,7 +7,7 @@ I welcome focused corrections, tested examples, navigation improvements and tran
 ## Workflow
 
 1. Check the [handbook index](docs/README.md) and find the existing topic.
-2. Create a focused branch from the appropriate development base. The current migration uses `upgrade` and targets `main` through [PR #6](https://github.com/Sumon-Kayal/Termux-Guide-2026/pull/6).
+2. Create a focused branch from the appropriate development base. Open a pull request against `main`, or the active development branch for ongoing migrations.
 3. Make the smallest necessary change. Keep author explanations in first person and commands in clear instructional language.
 4. Check relative links, prerequisites and shell syntax. Record the Android version, Termux source and actual results of any device tests.
 5. Describe what changed and what remains unverified.

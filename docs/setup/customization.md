@@ -135,8 +135,11 @@ cargo install starship
 # Or via the install script
 curl -sS https://starship.rs/install.sh | sh -s -- --bin-dir $PREFIX/bin
 
-# Add to ~/.zshrc or ~/.bashrc:
+# Choose only the command for your shell (skip if already configured):
+# zsh:
 echo 'eval "$(starship init zsh)"' >> ~/.zshrc
+# Bash instead (uncomment this line and skip the zsh line):
+# echo 'eval "$(starship init bash)"' >> ~/.bashrc
 ```
 
 ---

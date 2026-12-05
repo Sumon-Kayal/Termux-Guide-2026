@@ -48,8 +48,9 @@ mv -i myfile.txt "$HOME/storage/shared/Documents/"
 mkdir -p ~/projects/myproject
 
 # Archive and move to storage
-tar -czf project.tar.gz -C "$HOME/projects" myproject/
-mv project.tar.gz ~/storage/downloads/
+archive_dir=$(mktemp -d "$HOME/project-export.XXXXXXXX") &&
+  tar -czf "$archive_dir/project.tar.gz" -C "$HOME/projects" myproject/ &&
+  mv -i "$archive_dir/project.tar.gz" "$HOME/storage/downloads/project-${archive_dir##*.}.tar.gz"
 ```
 
 Keep project working copies under `~/projects`; use shared storage to copy or export files when needed.
@@ -64,7 +65,7 @@ cp document.pdf ~/storage/downloads/
 cat ~/storage/downloads/shared-file.txt
 
 # Edit file with Android editor, then process in Termux
-vim ~/storage/downloads/document.txt
+nvim ~/storage/downloads/document.txt  # install with: pkg install neovim
 ```
 
 ## Useful File Commands

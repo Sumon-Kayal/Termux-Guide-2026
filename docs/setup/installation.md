@@ -57,7 +57,7 @@ The Play Store build is published separately from the F-Droid/GitHub app, in the
 - **Termux:Boot and Termux:Widget** are integrated into the main Play Store app (since googleplay.2024.10.24), so they are not separate installs there.
 - Bootstrap packages are bumped in each release (latest: googleplay.2026.06.21).
 
-The F-Droid and GitHub builds are still the recommended sources for full functionality. Do not mix installs from different sources; uninstall Termux and all its plugin apps before switching. Termux packages require Android 7.0 or higher (Android 5/6 uses the separate `apt-android-5` build, with no package updates planned).
+The F-Droid and GitHub builds are still the recommended sources for full functionality. Do not mix installs from different sources. Uninstalling Termux deletes its private home and packages. Before switching, follow [backup and restore](../advanced-workflows/security/backups.md), verify a recovery copy outside the app, then uninstall Termux and all its plugin apps. Termux packages require Android 7.0 or higher (Android 5/6 uses the separate `apt-android-5` build, with no package updates planned).
 
 ### Package repositories
 
@@ -74,7 +74,7 @@ pkg install glibc-runner
 
 ### Termux:GUI
 
-Termux:GUI lets Termux programs draw native Android UI (dialogs, file pickers, small windows). It does not run X11/Wayland apps; use Termux:X11 for those. The companion `termux-gui-package` provides tools built on it:
+Termux:GUI lets Termux programs draw native Android UI (dialogs, file pickers, small windows). It does not run X11/Wayland apps; use Termux:X11 for those. First install the Termux:GUI Android plugin from [F-Droid](https://f-droid.org/packages/com.termux.gui/) or [GitHub releases](https://github.com/termux/termux-gui/releases), matching the signing source of your Termux installation. The companion `termux-gui-package` provides tools built on it:
 
 ```bash
 pkg install termux-gui-package
