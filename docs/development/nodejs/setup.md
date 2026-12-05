@@ -10,8 +10,9 @@ I cover Node.js setup and npm commands here.
 # Install Node.js
 pkg install nodejs
 
-# Create simple server
-cat > server.js << 'EOF'
+# Create a fresh, private demo directory; never overwrite a project file.
+demo_dir=$(mktemp -d "$HOME/node-demo.XXXXXXXX") &&
+  (set -C; cat > "$demo_dir/server.js") << 'EOF'
 const http = require('http');
 const server = http.createServer((req, res) => {
   res.writeHead(200, {'Content-Type': 'text/html'});
@@ -23,7 +24,7 @@ server.listen(8080, '127.0.0.1', () => {
 EOF
 
 # Run server
-node server.js
+node "$demo_dir/server.js"
 
 # Access from Android browser: http://127.0.0.1:8080
 ```

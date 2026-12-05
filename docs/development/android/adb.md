@@ -33,7 +33,7 @@ Keep Developer Options enabled: turning them off re-enables phantom process kill
 
 You don't need a PC. Android 11+ lets you use ADB wirelessly from Termux itself.
 
-> **⚠️ Warning:** This uses a debug command (`set_sync_disabled_for_tests`) that disables Android's configuration sync. If you have issues after a system update or want to restore normal behavior, run:
+> **⚠️ Warning:** This uses a debug command (`set_sync_disabled_for_tests`) that disables Android's configuration sync. If you have issues after a system update or want to restore normal behavior, use the recorded originals as described in the restore section. The following is an example for default settings:
 > ```bash
 > adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor_phantom_procs true"
 > adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config delete activity_manager max_phantom_processes"
@@ -65,9 +65,15 @@ adb pair DEVICE_IP:PAIR_PORT PAIRING_CODE
 adb connect DEVICE_IP:CONNECT_PORT
 ```
 
-**Step 4 — Disable phantom process monitoring:**
+**Step 4 — Record original settings, then disable phantom process monitoring:**
 
-Confirm the intended target with `adb devices -l`. Use its current connection port for every configuration and restore command; reconnect if the port changes.
+Confirm the intended target with `adb devices -l`. Use its current connection port for every configuration and restore command; reconnect if the port changes. Before making changes, run the following and save the outputs privately, including `null` (no explicit value) and the original sync mode. Stop if a query fails or the original values cannot be determined.
+
+```bash
+adb -s DEVICE_IP:CONNECT_PORT shell settings get global settings_enable_monitor_phantom_procs
+adb -s DEVICE_IP:CONNECT_PORT shell /system/bin/device_config get activity_manager max_phantom_processes
+adb -s DEVICE_IP:CONNECT_PORT shell /system/bin/device_config get_sync_disabled_for_tests
+```
 
 ```bash
 # Android 12L and above
@@ -82,7 +88,7 @@ Reboot if it does not take effect. On rooted devices the same commands work with
 
 ### Restore normal behavior
 
-Disabling these limits can increase battery drain. Restore all changed settings, not only monitoring:
+Disabling these limits can increase battery drain. Restore all changed settings, not only monitoring. The commands below illustrate a default configuration; substitute the recorded original values. If monitoring originally returned `null`, use `settings delete global settings_enable_monitor_phantom_procs` instead of `settings put`. If the limit had a custom override, use `device_config put activity_manager max_phantom_processes ORIGINAL_VALUE` instead of `delete`. Restore the recorded sync mode rather than assuming `none`.
 
 ```bash
 adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor_phantom_procs true"

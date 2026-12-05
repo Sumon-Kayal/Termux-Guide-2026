@@ -11,7 +11,7 @@ I collected upstream documentation, related projects and learning resources here
 | Termux Wiki | https://wiki.termux.com | Official documentation |
 | Termux.dev (official site) | https://termux.dev | Main website |
 | GitHub Organization | https://github.com/termux | All official repos |
-| Package Search | https://packages.termux.dev | Search packages |
+| Package Search | [Package management](../setup/package-management.md) | Find packages with `pkg search` |
 | Package Registry (JSON/YAML/Markdown) | https://termux-packages.ajam.dev | Package metadata |
 | **Main Repositories** | | |
 | Termux App (main) | https://github.com/termux/termux-app | Core terminal app |
@@ -115,7 +115,7 @@ Install signature-dependent add-ons from the same source as the main Termux app;
 | Ubuntu | Built-in | `proot-distro install ubuntu` — see [Proot-Distro Ubuntu](../advanced-workflows/proot/ubuntu.md) |
 | Debian | Built-in | `proot-distro install debian` |
 | Fedora | Built-in | `proot-distro install fedora` |
-| Arch Linux | Built-in | `proot-distro install archlinux` |
+| Arch Linux | Legacy alias or OCI image | Legacy: `proot-distro install archlinux` if listed. OCI on ARM64: `proot-distro install menci/archlinuxarm:latest` (third-party image; verify publisher, architecture and digest first). The official `archlinux` OCI image is amd64-only; do not use it for native ARM. |
 | Andronix | [AndronixApp/AndronixOrigin](https://github.com/AndronixApp/AndronixOrigin) | Installer for multiple distros |
 | TermuxAlpine | [TermuxAlpine/TermuxAlpine](https://github.com/TermuxAlpine/TermuxAlpine) | Alpine Linux installer |
 | TermuxArch | [TermuxArch/TermuxArch](https://github.com/TermuxArch/TermuxArch) | Arch Linux installer |

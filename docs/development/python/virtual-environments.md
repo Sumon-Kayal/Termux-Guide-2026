@@ -17,7 +17,7 @@ source myenv/bin/activate
 pip install requests flask
 
 # Create requirements file
-pip freeze > requirements.txt
+(set -C; pip freeze > requirements.txt)  # refuses to overwrite an existing file
 
 # Deactivate environment
 deactivate

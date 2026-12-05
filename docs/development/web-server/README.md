@@ -10,8 +10,9 @@ I collected local development server examples here. Review the network binding b
 # Install Node.js
 pkg install nodejs
 
-# Create simple server
-cat > server.js << 'EOF'
+# Create a fresh, private demo directory; never overwrite a project file.
+demo_dir=$(mktemp -d "$HOME/web-demo.XXXXXXXX") &&
+  (set -C; cat > "$demo_dir/server.js") << 'EOF'
 const http = require('http');
 const server = http.createServer((req, res) => {
   res.writeHead(200, {'Content-Type': 'text/html'});
@@ -23,7 +24,7 @@ server.listen(8080, '127.0.0.1', () => {
 EOF
 
 # Run server
-node server.js
+node "$demo_dir/server.js"
 
 # Access from Android browser: http://127.0.0.1:8080
 ```
@@ -33,6 +34,8 @@ node server.js
 Serve only a dedicated directory containing files safe for other apps to read; do not include sensitive files or symlinks to them. Binding to loopback (`127.0.0.1`) does not prevent other Android apps from accessing this unauthenticated server.
 
 ```bash
+pkg install python
+
 # Put only files safe to share in this dedicated directory
 mkdir -p ~/public-http
 python -m http.server 8000 --bind 127.0.0.1 --directory ~/public-http

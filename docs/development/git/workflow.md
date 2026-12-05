@@ -66,8 +66,8 @@ gh repo create my-project --public
 gh repo clone username/repository
 
 # Create issue
-gh issue create
+gh issue create --repo username/repository
 
 # View pull requests
-gh pr list
+gh pr list --repo username/repository
 ```
