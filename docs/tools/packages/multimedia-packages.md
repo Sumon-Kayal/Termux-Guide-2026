@@ -28,6 +28,9 @@ pipx install uv
 
 ## FFmpeg Quick Reference
 ```bash
+# Install FFmpeg
+pkg install ffmpeg
+
 # Convert WebM to MP3
 ffmpeg -i input.webm -vn -ar 44100 -ac 2 -b:a 192k output.mp3
 ```

@@ -5,6 +5,9 @@
 I use this page as a quick reference for connecting to an SSH server.
 
 ```bash
+# Install SSH client tools
+pkg install openssh
+
 # Connect to remote server
 ssh user@hostname
 

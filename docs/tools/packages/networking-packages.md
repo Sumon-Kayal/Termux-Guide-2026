@@ -6,6 +6,8 @@ I collected networking utilities for diagnostics and downloads. Scan only system
 
 ## Nmap - Network Scanner
 
+Install prerequisites before running the examples: `pkg install nmap curl dnsutils traceroute net-tools iproute2 wget python python-pip`. For Wi-Fi API commands, follow [Termux:API setup](../termux-api.md). Android may restrict `netstat`, `ss`, and `ip` on unrooted devices.
+
 **Basic port scanning:**
 ```bash
 # Scan common ports on a host
@@ -38,10 +40,10 @@ curl icanhazip.com
 # DNS lookup
 nslookup example.com
 
-# Trace route to host
+# Trace route to host (traceroute package)
 traceroute example.com
 
-# Check open ports on your device
+# Check open ports on your device (net-tools; may require root)
 netstat -tuln
 
 # Monitor network connections

@@ -176,7 +176,7 @@ termux-call-log -l 5
 
 ```bash
 # Screen brightness control
-termux-brightness 100  # Max brightness
+termux-brightness 255  # Max brightness
 
 # Microphone recording
 termux-microphone-record -e aac -f output.m4a
