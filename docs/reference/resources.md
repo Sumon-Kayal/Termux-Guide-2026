@@ -35,16 +35,18 @@ I collected upstream documentation, related projects and learning resources here
 
 ## Download Termux & Add-ons
 
+Install signature-dependent add-ons from the same source as the main Termux app; F-Droid and GitHub use different signing keys. See [Termux:API setup](../tools/termux-api.md).
+
 **Main app:** [F-Droid](https://f-droid.org/packages/com.termux/) (recommended) or [GitHub Releases](https://github.com/termux/termux-app/releases). Avoid the Play Store build — see [Download & Installation](../setup/installation.md#download--installation).
 
 | Add-on | Purpose | Source |
 |--------|---------|--------|
-| Termux:API | Access Android system features | [F-Droid](https://f-droid.org/packages/com.termux.api/) |
-| Termux:Boot | Run scripts on device boot | [F-Droid](https://f-droid.org/packages/com.termux.boot/) |
-| Termux:Float | Floating terminal window | [F-Droid](https://f-droid.org/packages/com.termux.window/) |
-| Termux:Styling | Color schemes and fonts | [F-Droid](https://f-droid.org/packages/com.termux.styling/) |
-| Termux:Widget | Home screen shortcuts | [F-Droid](https://f-droid.org/packages/com.termux.widget/) |
-| Termux:Tasker | Tasker integration plugin | [F-Droid](https://f-droid.org/packages/com.termux.tasker/) |
+| Termux:API | Access Android system features | [F-Droid](https://f-droid.org/packages/com.termux.api/) / [GitHub releases](https://github.com/termux/termux-api/releases) |
+| Termux:Boot | Run scripts on device boot | [F-Droid](https://f-droid.org/packages/com.termux.boot/) / [GitHub releases](https://github.com/termux/termux-boot/releases) |
+| Termux:Float | Floating terminal window | [F-Droid](https://f-droid.org/packages/com.termux.window/) / [GitHub releases](https://github.com/termux/termux-float/releases) |
+| Termux:Styling | Color schemes and fonts | [F-Droid](https://f-droid.org/packages/com.termux.styling/) / [GitHub releases](https://github.com/termux/termux-styling/releases) |
+| Termux:Widget | Home screen shortcuts | [F-Droid](https://f-droid.org/packages/com.termux.widget/) / [GitHub releases](https://github.com/termux/termux-widget/releases) |
+| Termux:Tasker | Tasker integration plugin | [F-Droid](https://f-droid.org/packages/com.termux.tasker/) / [GitHub releases](https://github.com/termux/termux-tasker/releases) |
 | Termux:X11 | X11 server for GUI apps | [GitHub](https://github.com/termux/termux-x11/releases) (not on F-Droid) |
 
 ## Newer Official & Related Projects

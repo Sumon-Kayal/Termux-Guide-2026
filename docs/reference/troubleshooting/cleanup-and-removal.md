@@ -5,26 +5,34 @@
 I separate routine maintenance from destructive removal. Do not delete configuration or SSH credentials when you only need to clear a cache.
 
 ### Regular Maintenance
+
+Update packages separately from cleaning the cache. Review proposed package changes before confirming:
+
 ```bash
-# Update all packages
-pkg update -y && pkg upgrade -y
+pkg update && pkg upgrade
+```
 
-# Clean package cache
-apt clean && pkg clean
+If you want to remove unused dependencies, review the removal list first:
 
-# Remove unused packages
-apt autoremove -y && pkg autoclean
-
-# Clear command history (optional)
-cat /dev/null > ~/.bash_history && history -c
+```bash
+apt autoremove
 ```
 
 ### Quick Cleanup Command
+
+This clears cached packages without updating or removing installed packages or deleting history. It does not require a working mirror.
+
 ```bash
-pkg update -y && pkg upgrade -y && \
-apt clean && pkg clean && \
-pkg autoclean && apt autoremove -y && \
-cat /dev/null > ~/.bash_history && history -c
+apt clean
+```
+
+### Clear Bash history (optional, destructive)
+
+Close every other Bash session first. In the last remaining Bash session, run the following only if you want to delete saved command history. Exit that session afterward so another shell cannot write older in-memory history back. This is not secure erasure.
+
+```bash
+history -c && history -w
+exit
 ```
 
 ---
