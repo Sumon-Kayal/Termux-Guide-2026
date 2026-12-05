@@ -37,7 +37,16 @@ These commands will **PERMANENTLY DELETE** files and settings. **BACKUP FIRST!**
 
 ### Remove AVcleaner (optional)
 
-Only remove the `clean` symlink if it points to the AVcleaner clone you installed. Review `ls -l "$PREFIX/bin/clean"` first. Remove the clone using your file manager after saving any changes.
+Only remove the shortcut if it points to the AVcleaner clone you installed. The following removes that specific symlink without touching other commands or credentials:
+
+```bash
+if [ -L "$PREFIX/bin/clean" ] &&
+   [ "$(readlink "$PREFIX/bin/clean")" = "$HOME/AVcleaner/AVcleaner.sh" ]; then
+    rm -- "$PREFIX/bin/clean"
+fi
+```
+
+Remove the clone using your file manager after saving any changes. See [AVcleaner installation](../../advanced-workflows/security/avcleaner.md) to install it again.
 
 ### Clear package cache
 

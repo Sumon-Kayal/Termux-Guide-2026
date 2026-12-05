@@ -2,6 +2,10 @@
 
 [Project README](README.md) · [Handbook documentation](docs/README.md)
 
+## 2026-12-05 (AVcleaner retention)
+
+- I restored the optional AVcleaner installation, interactive usage and clean shortcut after confirming that the tool works on my device. I retained the source-review, private-storage and deletion precautions and documented safe shortcut removal.
+
 ## 2026-12-05 (review remediation)
 
 - I addressed the remaining review findings with safer backup and staged restore, APK archive validation, private-storage guidance, SSH key and restart instructions, optional package handling, Android reset guidance and authenticated encryption recommendations.

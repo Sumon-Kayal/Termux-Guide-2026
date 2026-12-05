@@ -43,6 +43,10 @@ Baseline: 8c2dfe6. I addressed the outstanding inline findings, including duplic
 
 The tests used fixture files, not genuine signed APKs. Full backup recovery requires a compatible installation and separate device testing. Do not treat thread resolution as an on-device test.
 
+## AVcleaner — maintainer device report
+
+I confirm AVcleaner works on my device. The installation and optional clean shortcut are retained with private-storage, revision-review and deletion precautions. The exact tested commit, Termux version and cleanup categories have not been recorded; this report does not establish a security audit or cross-device compatibility.
+
 ## Outstanding verification
 
 - [ ] Verify current Termux versions, bootstrap tags and package availability upstream.
