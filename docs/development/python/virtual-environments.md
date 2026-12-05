@@ -5,6 +5,9 @@
 I recommend isolating Python project dependencies. Native packages may need Termux-specific installation steps.
 
 ```bash
+# Install Python and pip
+pkg install python python-pip
+
 # Create virtual environment
 pip install virtualenv
 virtualenv myenv

@@ -35,7 +35,7 @@ Open http://127.0.0.1:8080/ on the phone. The page should say Hello from Termux.
 | LAN binding | Temporary demo on a trusted network |
 | [Cloudflare Tunnel](../cloudflare/README.md) | Controlled remote access or a temporary public demo |
 
-For authenticated access from another computer, configure [SSH securely](../../security/ssh-security.md) and [the Termux SSH server](../../../tools/networking/ssh/server.md). On that computer, substitute the Termux username and phone IP:
+For authenticated access from another computer, restart the loopback Python server from step 1 on the phone and leave it running. Then configure [SSH securely](../../security/ssh-security.md) and [the Termux SSH server](../../../tools/networking/ssh/server.md). On that computer, substitute the Termux username and phone IP:
 
 ```bash
 ssh -N -L 8080:127.0.0.1:8080 -p 8022 username@PHONE_IP

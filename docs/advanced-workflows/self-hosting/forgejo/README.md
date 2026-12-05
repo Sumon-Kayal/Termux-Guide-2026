@@ -57,7 +57,7 @@ cd "$HOME/forgejo"
 forgejo --work-path "$HOME/forgejo" --config "$HOME/forgejo/custom/conf/app.ini" web
 ```
 
-Leave this terminal running. Open [http://127.0.0.1:3001/](http://127.0.0.1:3001/) in your Android browser. If the installation screen does not appear, review the terminal output and check that the instance is not already initialized.
+Leave this terminal running. For a separate Linux host (not a guest on the phone), first install `openssh` in Termux and run `ssh -N -L 127.0.0.1:3001:127.0.0.1:3001 user@LINUX_HOST` on the phone, replacing the host and user and verifying its SSH host key. Keep the authenticated SSH session open for browser and clone access. Open [http://127.0.0.1:3001/](http://127.0.0.1:3001/) in your Android browser. If the installation screen does not appear, review the terminal output and check that the instance is not already initialized.
 
 | Installer setting | Value |
 |---|---|

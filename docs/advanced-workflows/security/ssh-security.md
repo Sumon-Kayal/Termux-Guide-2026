@@ -37,8 +37,11 @@ cat ~/.ssh/id_ed25519.pub | ssh user@remote-server 'umask 077; mkdir -p ~/.ssh; 
 
 **Configure SSH client:**
 ```bash
-# Create SSH config
-cat > ~/.ssh/config << 'EOF'
+# Create SSH config only if it does not exist
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+if [ ! -e ~/.ssh/config ] && [ ! -L ~/.ssh/config ]; then
+  cat > ~/.ssh/config << 'EOF'
 Host myserver
     HostName example.com
     User username
@@ -51,9 +54,13 @@ Host github
     IdentityFile ~/.ssh/id_ed25519
 EOF
 
-chmod 600 ~/.ssh/config
+  chmod 600 ~/.ssh/config
+else
+  cp -i ~/.ssh/config ~/.ssh/config.before-handbook
+  printf '%s\n' 'Merge the sample Host entries manually into your existing config.'
+fi
 
-# Now you can connect with:
+# After creating or merging the entries, you can connect with:
 ssh myserver
 ```
 
