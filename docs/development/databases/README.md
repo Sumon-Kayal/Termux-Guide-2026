@@ -5,6 +5,7 @@
 I cover database packages separately so you can install only what you need.
 
 **SQLite:**
+
 ```bash
 # Install SQLite
 pkg install sqlite
@@ -20,6 +21,7 @@ SELECT * FROM users;
 ```
 
 **PostgreSQL:**
+
 ```bash
 # Install PostgreSQL
 pkg install postgresql

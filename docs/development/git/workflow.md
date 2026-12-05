@@ -7,6 +7,7 @@ I organized common Git commands into setup and everyday repository operations.
 ## Git Workflow
 
 **Initial Setup:**
+
 ```bash
 # Install Git and the example editor
 pkg install git neovim
@@ -23,6 +24,7 @@ git config --global credential.helper 'cache --timeout=3600'
 ```
 
 **Common Commands:**
+
 ```bash
 # Clone repository
 git clone https://github.com/user/repo.git
@@ -49,6 +51,7 @@ git log --oneline --graph
 ```
 
 **GitHub CLI:**
+
 ```bash
 # Install GitHub CLI
 pkg install gh

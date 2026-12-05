@@ -46,9 +46,11 @@ You don't need a PC. Android 11+ lets you use ADB wirelessly from Termux itself.
 3. You'll see "You are now a developer!" — that's the confirmation
 
 **Step 2 — Install ADB in Termux and turn on Wireless debugging:**
+
 ```bash
 pkg install android-tools
 ```
+
 In Developer Options, enable **Wireless debugging**. Use split-screen so Termux and the Wireless debugging screen are visible together.
 
 **Step 3 — Pair and connect (the pairing port differs from the connection port):**
@@ -66,6 +68,7 @@ adb connect DEVICE_IP:CONNECT_PORT
 **Step 4 — Disable phantom process monitoring:**
 
 Confirm the intended target with `adb devices -l`. Use its current connection port for every configuration and restore command; reconnect if the port changes.
+
 ```bash
 # Android 12L and above
 adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor_phantom_procs false"
@@ -74,6 +77,7 @@ adb -s DEVICE_IP:CONNECT_PORT shell "settings put global settings_enable_monitor
 adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
 adb -s DEVICE_IP:CONNECT_PORT shell "/system/bin/device_config put activity_manager max_phantom_processes 2147483647"
 ```
+
 Reboot if it does not take effect. On rooted devices the same commands work with `su -c`.
 
 ### Restore normal behavior

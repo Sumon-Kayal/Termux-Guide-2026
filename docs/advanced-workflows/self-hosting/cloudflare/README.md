@@ -59,11 +59,11 @@ I recommend a managed tunnel and Cloudflare Access for an ongoing private web ap
 2. Create a remotely managed tunnel under Networking/Tunnels.
 3. Copy the generated connector token and keep it secret. Run the connector in Termux without installing a desktop Linux system service:
 
-```bash
-read -r -s -p 'Tunnel token: ' TUNNEL_TOKEN; printf '\n'
-cloudflared tunnel run --token "$TUNNEL_TOKEN"
-unset TUNNEL_TOKEN
-```
+   ```bash
+   read -r -s -p 'Tunnel token: ' TUNNEL_TOKEN; printf '\n'
+   cloudflared tunnel run --token "$TUNNEL_TOKEN"
+   unset TUNNEL_TOKEN
+   ```
 
 4. In the dashboard, configure an Access application and restrictive allow policy for the intended hostname before routing sensitive services. Add a published application route pointing to HTTP at 127.0.0.1:8080.
 5. Test from a separate browser session: an unauthorized visitor must be blocked and an authorized user must reach only the intended app. Retain the application's own authentication.
