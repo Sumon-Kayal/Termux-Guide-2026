@@ -7,6 +7,7 @@ I recommend choosing a supported installation source before installing add-ons. 
 ## 📌 Version & Compatibility Notice (updated September 2026)
 
 ### Current Termux Versions
+
 - **Stable:** 0.118.3 (May 2025) - Recommended for most users
 - **Beta:** 0.119.0-beta.3 (May-June 2025) - For testing new features
 - **Google Play:** googleplay.2026.06.21 (latest at time of writing; earlier 2026.01.07 and 2026.02.11) - **NOT RECOMMENDED** (restricted to comply with Play Store policies); see [Google Play build](#google-play-build-2026-changes) below

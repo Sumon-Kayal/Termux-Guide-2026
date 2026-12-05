@@ -9,6 +9,7 @@ I explain pkg and apt here before you start installing extra tools.
 Both `pkg` and `apt` work in Termux, but `pkg` is recommended:
 
 **pkg (Recommended):**
+
 ```bash
 pkg install package-name    # Install package
 pkg update                  # Update package lists
@@ -21,6 +22,7 @@ pkg files package-name      # List files in package
 ```
 
 **apt (Advanced):**
+
 ```bash
 apt update                  # Update package lists
 apt upgrade                 # Upgrade packages

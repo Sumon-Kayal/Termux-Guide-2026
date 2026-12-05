@@ -13,6 +13,7 @@ I separate F-Droid and GitHub setup from Google Play because their add-on and AP
 Without both installed, API commands will fail silently or show "command not found"!
 
 ### Verify Installation (F-Droid and GitHub)
+
 ```bash
 # Check if package is installed
 pkg list-installed | grep termux-api

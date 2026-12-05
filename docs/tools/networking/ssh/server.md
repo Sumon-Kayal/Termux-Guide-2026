@@ -9,6 +9,7 @@ I cover basic SSH server commands here. Review SSH security before allowing remo
 Find the phone's local IP in Android Settings → Wi-Fi → connected network details. `ip addr` may fail with permission denied on Android 11 and newer; the Wi-Fi settings are the fallback.
 
 **Run SSH server in Termux:**
+
 ```bash
 # Install OpenSSH
 pkg install openssh

@@ -7,16 +7,19 @@ I grouped media tools by task, including yt-dlp and FFmpeg.
 ## yt-dlp Installation
 
 **Option 1: Stable Release**
+
 ```bash
 pip install yt-dlp
 ```
 
 **Option 2: Latest Pre-release (Recommended)**
+
 ```bash
 pip install -U --pre "yt-dlp[default]"
 ```
 
 ## Additional Python Tools
+
 ```bash
 # Install yturl
 pip install yturl
@@ -27,6 +30,7 @@ pipx install uv
 ```
 
 ## FFmpeg Quick Reference
+
 ```bash
 # Install FFmpeg
 pkg install ffmpeg

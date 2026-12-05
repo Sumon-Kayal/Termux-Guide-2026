@@ -5,6 +5,7 @@
 I collected useful packages here; choose the tools you actually need.
 
 ## Essential Tools
+
 ```bash
 pkg install -y \
   7zip mount-utils exfatprogs e2fsprogs \
@@ -32,12 +33,14 @@ apt clean && pkg clean && pkg autoclean && apt autoremove -y
 **⚠️ Package Availability Notes (2026):**
 
 - **`vlc`** - Heavy package (~200MB). Most users prefer `mpv` + `ffmpeg` which are lighter and faster
+
   ```bash
   # Optional: install VLC only if you need it
   pkg install vlc
   ```
 
 - **`gdrive-downloader`** - Optional; check availability independently with `apt-cache policy gdrive-downloader`. It may be unavailable in your enabled repositories; only enable a trusted optional repository if you need it.
+
   ```bash
   # If not found, ensure tur-repo is enabled
   pkg install tur-repo
@@ -52,6 +55,7 @@ apt clean && pkg clean && pkg autoclean && apt autoremove -y
   - Stick with 17 unless you specifically need 21
 
 - **Version Managers (Modern Approach 2026):** The PATH export below affects only the current shell. For later sessions, follow [mise activation instructions](https://mise.jdx.dev/getting-started.html) for your shell. Not all managed runtimes support native Android.
+
   ```bash
   # Instead of installing multiple Python versions:
   pip install uv  # Modern Python version manager
